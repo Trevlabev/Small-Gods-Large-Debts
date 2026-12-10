@@ -1,32 +1,1375 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15101c">
-<meta name="description" content="Make the deal. Borrow the power. Convince another god you intend to pay them back. An original strategy game of divine bargains, Devotion and Glory.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Small Gods, Large Debts | GreenKappa Labs">
-<meta property="og:description" content="Make the deal. Borrow the power. Convince another god you intend to pay them back. An original strategy game of divine bargains, Devotion and Glory.">
-<meta property="og:image" content="https://greenkappalabs.art/card-games/assets/sgld-20261120/eight-deities.webp">
-<title>Small Gods, Large Debts | GreenKappa Labs</title>
-<!-- Domain target: sgld.online. Static publish directory: docs. Configure hosting, domain verification, DNS and HTTPS separately. Do not publish the repository root or migrate the existing application as part of landing-page deployment. -->
-<style>
-:root{color-scheme:dark;--bg:#15101c;--panel:#271c2f;--ink:#fff1e4;--accent:#ebbd8a;--muted:#c4cbd0;--line:#ffffff26;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6}a{color:var(--accent);text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}a:hover{text-decoration-thickness:2px}.wrap{width:min(1100px,calc(100% - 40px));margin-inline:auto}.skip{position:absolute;top:-100px;left:10px;padding:12px;background:var(--ink);color:var(--bg);z-index:2}.skip:focus{top:10px}header{border-bottom:1px solid var(--line)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}.brand{font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;color:var(--ink)}.domain{font-size:.8rem;color:var(--muted)}.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(25px,5vw,70px);align-items:center;padding-block:clamp(48px,9vw,115px);border-bottom:1px solid var(--line)}.eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:750;color:var(--accent);text-transform:uppercase;margin:0 0 18px}.status{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.76rem;color:var(--ink);margin:0 0 15px}h1{font-size:clamp(2.5rem,6.2vw,5rem);line-height:1.02;letter-spacing:-.06em;margin:0 0 14px;overflow-wrap:anywhere}.thesis{font-size:clamp(1.4rem,3vw,2.3rem);line-height:1.2;color:var(--accent);font-weight:650;letter-spacing:-.03em;margin:0 0 16px}.intro{max-width:55ch;font-size:1.06rem;color:var(--muted)}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;line-height:1.35}.button.secondary{background:transparent;color:var(--accent)}.visual{margin:0;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at center,var(--panel),var(--bg) 73%);position:relative}.visual img{width:100%;height:100%;object-fit:contain}.symbol{font-size:clamp(3.7rem,11vw,8rem);font-weight:900;color:var(--accent);letter-spacing:-.1em;line-height:1;z-index:1}.visual.decor:before,.visual.decor:after{content:"";position:absolute;width:58%;aspect-ratio:1;border:1px solid var(--line);transform:rotate(45deg);border-radius:10px}.visual.decor:after{width:72%;transform:rotate(22deg)}.section{padding-block:42px;border-bottom:1px solid var(--line)}h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.035em;line-height:1.2;margin:0 0 22px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);padding:clamp(20px,3vw,30px);border-radius:9px;display:flex;flex-direction:column;align-items:flex-start}h3{margin:0;font-size:1.3rem}.card p{color:var(--muted);flex:1;margin:10px 0 24px}.future{max-width:74ch;color:var(--muted)}footer{font-size:.82rem;color:var(--muted)}footer p{margin:0}.legal{max-width:74ch;font-size:.82rem;color:var(--muted)}@media(max-width:720px){.hero,.cards{grid-template-columns:1fr}.hero{padding-block:40px}.visual{aspect-ratio:16/10}.wrap{width:calc(100% - 32px)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
+<!-- Standalone adaptation of GreenKappa-Labs@acb6c0b0dd3fea33d68f58a9dde50219473cf3b4:card-games/small-gods-large-debts/index.html; original public media and CSS remain shared. Application deployment unchanged. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090812">
+  <title>Small Gods, Large Debts — Original Card Game | GreenKappa Labs</title>
+  <meta name="description" content="Small Gods, Large Debts: a strange, vivid mythic bargaining game about Devotion, Miracles, debt and impossible Titans. Meet eight illustrated deities and explore the in-development game.">
+  <link rel="canonical" href="https://sgld.online/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Small Gods, Large Debts | GreenKappa Labs">
+  <meta property="og:description" content="Every miracle comes due. Eight divine identities, impossible Titans, costly miracles and debts that outlive gods. An original game in development.">
+  <meta property="og:url" content="https://sgld.online/">
+  <meta property="og:image" content="https://greenkappalabs.art/card-games/assets/sgld-20261120/eight-deities.webp">
+  <meta property="og:image:alt" content="Eight illustrated deity tarot cards from Small Gods, Large Debts displayed against a dark cosmic field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://greenkappalabs.art/card-games/assets/sgld-20261120/eight-deities.webp">
+  <link rel="icon" href="https://greenkappalabs.art/assets/greenkappa-logo.png">
+  <link rel="preload" as="image" href="https://greenkappalabs.art/card-games/assets/sgld-20261120/eight-deities.webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://greenkappalabs.art/style.css">
+  <link rel="stylesheet" href="https://greenkappalabs.art/card-games/card-games.css">
+  <link rel="stylesheet" href="https://greenkappalabs.art/card-games/game-detail.css">
+  <link rel="stylesheet" href="https://greenkappalabs.art/card-games/small-gods-large-debts/sgld.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Small Gods, Large Debts","url":"https://sgld.online/","genre":"Mythic negotiation strategy game","creativeWorkStatus":"In development","description":"An original game of Devotion, Glory, divine bargains, Miracles and cosmological Titans.","creator":{"@type":"Organization","name":"GreenKappa Labs"}}</script>
+<link rel="stylesheet" href="https://greenkappalabs.art/studio-subpages.css?v=20261209-density"><link rel="stylesheet" href="https://greenkappalabs.art/assets/motion/arrival/arrival.css?v=2"><link rel="preload" as="script" href="https://greenkappalabs.art/assets/motion/arrival/arrival.js?v=4"><link rel="stylesheet" href="https://greenkappalabs.art/assets/brand/product-editorial.css?v=20261209-02">
+<link rel="stylesheet" href="https://greenkappalabs.art/assets/exhibits/editorial.css?v=1">
+
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="brand" href="https://greenkappalabs.art/">GreenKappa Labs / Products</a><span class="domain">sgld.online</span></div></header>
-<main id="main" class="wrap">
-<section class="hero" aria-labelledby="title"><div><p class="eyebrow">MYTHIC NEGOTIATION / 03</p><p class="status">Game in development / playable browser alpha</p><h1 id="title">Small Gods, Large Debts</h1><p class="thesis">Every miracle comes due.</p><p class="intro">Make the deal. Borrow the power. Convince another god you intend to pay them back. An original strategy game of divine bargains, Devotion and Glory.</p><a class="button" href="#experiences">Explore experiences</a></div>
-<figure class="visual"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/eight-deities.webp" alt="Illustrated deity tarot cards from Small Gods, Large Debts" width="1600" height="900" decoding="async"></figure>
-</section>
-<section class="section" id="experiences" aria-labelledby="experience-title"><p class="eyebrow">Available paths</p><h2 id="experience-title">Explore the product.</h2><div class="cards"><article class="card"><h3>The Awakening Table</h3><p>Enter a development match against automated rivals. This is a prototype, not a final edition.</p><a class="button secondary" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/play.html">Play browser alpha <span aria-hidden="true">↗</span></a></article>
-<article class="card"><h3>The Divine Economy</h3><p>Learn how borrowing Devotion, performing Miracles and pursuing Glory interact.</p><a class="button secondary" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Try interactive lesson <span aria-hidden="true">↗</span></a></article></div></section>
-<section class="section" aria-labelledby="future-title"><p class="eyebrow">Development status</p><h2 id="future-title">A home for what comes next.</h2><p class="future">This domain will be the home of the dedicated digital tabletop as it develops. Existing browser prototypes remain on the studio site until an approved migration.</p><a href="https://greenkappalabs.art/card-games/small-gods-large-debts/">Explore the full studio product page ↗</a></section>
-</main>
-<footer><div class="wrap"><p>© 2026 GreenKappa Labs · Strange ideas. Serious systems.</p><a href="https://greenkappalabs.art/">Visit the studio ↗</a></div></footer>
+<body id="top" class="card-games-page game-detail-page" data-game="small-gods-large-debts"><script data-arrival="small-gods" data-title="Small Gods, Large Debts" data-gkl-source="assets/motion/arrival/arrival.js">
+/* Shared arrival controller. Each curated marketing page supplies its own identity. */
+(()=>{
+'use strict';
+const tag=document.currentScript,id=tag?.dataset.arrival,title=tag?.dataset.title,clip=tag?.dataset.clip||'';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),net=navigator.connection;
+const navigationType=performance.getEntriesByType('navigation')[0]?.type,refresh=navigationType==='reload',sectionEntry=location.hash.length>1;
+if(!id||!title||!document.body||reduce.matches||net?.saveData||/^(slow-2g|2g)$/.test(net?.effectiveType||'')||document.hidden||(!refresh&&!sectionEntry&&location.search)||navigationType==='back_forward')return;
+const gameScenes={"small-gods":"<div class=\"ga-art ga-pantheon\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><circle class=\"ga-orbit\" cx=\"180\" cy=\"110\" r=\"99\" stroke-dasharray=\"3 8\"/><circle class=\"ga-orbit ga-delay\" cx=\"180\" cy=\"110\" r=\"80\"/><path class=\"ga-trace\" pathLength=\"1\" d=\"M180 8L352 110 180 212 8 110Z M180 8V212 M8 110H352\"/></g></svg><img class=\"ga-god ga-god-left\" src=\"https://greenkappalabs.art/card-games/assets/sgld-20261120/nulve.webp\" alt=\"\"><img class=\"ga-god ga-god-right\" src=\"https://greenkappalabs.art/card-games/assets/sgld-20261120/gilt.webp\" alt=\"\"><img class=\"ga-god ga-god-center\" src=\"https://greenkappalabs.art/card-games/assets/sgld-20261120/hourglass-card-back.webp\" alt=\"\"></div><p class=\"ga-kicker\">DIVINE ACCOUNTING / 001</p><strong class=\"ga-title\"><span>SMALL GODS,</span><span>LARGE DEBTS.</span></strong><p class=\"ga-tagline\">Every miracle comes due.</p>","bi-panic":"<div class=\"ga-art ga-panic\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><g fill=\"none\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"ga-trace\" pathLength=\"1\" stroke=\"#ff65b3\" d=\"M25 90H105L75 60 M105 90L75 120 M335 130H255L285 100 M255 130L285 160\"/><path class=\"ga-trace ga-delay\" pathLength=\"1\" stroke=\"#99a6ff\" d=\"M40 166L120 38H240L320 166 M40 166H320\"/><circle class=\"ga-orbit\" cx=\"180\" cy=\"110\" r=\"97\" stroke=\"#ff65b3\" stroke-dasharray=\"2 8\"/></g></svg><img class=\"ga-die\" src=\"https://greenkappalabs.art/card-games/bi-panic/assets/die.png\" alt=\"\"></div><p class=\"ga-kicker\">18+ / ORIGINAL PARTY GAME</p><strong class=\"ga-title\"><span>BI</span><span>PANIC!</span></strong><p class=\"ga-tagline\">Go both ways. Make bad decisions.</p>","no-such-room":"<div class=\"ga-art ga-room\"><img class=\"ga-room-poster\" src=\"https://greenkappalabs.art/card-games/assets/no-such-room-vertical-promo-approved-20261118.jpg\" alt=\"\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path class=\"ga-trace\" pathLength=\"1\" d=\"M28 198V52L92 19 155 52V198H28 M28 52H155 M91 19V165L155 198 M91 165L28 198 M205 52L268 19 332 52V198H205Z M205 52H332 M268 19V165L332 198 M268 165L205 198\"/><path class=\"ga-trace ga-delay\" pathLength=\"1\" d=\"M91 165H116V143H141V121H166V99H191V77H216V55H241 M155 198L205 172 M155 52L205 26\"/><path class=\"ga-room-wall\" d=\"M28 52L91 19L155 52L91 85Z M205 198L268 165L332 198\"/></g></svg></div><p class=\"ga-kicker\">GHOST BLUEPRINT / 001</p><strong class=\"ga-title\"><span>NO SUCH</span><span>ROOM.</span></strong><p class=\"ga-tagline\">The floor plan is lying.</p>"};
+const gameScene=Object.hasOwn(gameScenes,id)?gameScenes[id]:'';
+if(gameScene&&net?.effectiveType==='3g')return;
+const key=(gameScene?'gkl-game-arrival-v2:':'gkl-page-arrival-v1:')+id;
+// Cross-document section entries and refreshes always replay. Same-document hash changes do not rerun this script.
+try{if(!refresh&&!sectionEntry&&sessionStorage.getItem(key))return;}catch{}
+const dialog=document.createElement('dialog');if(typeof dialog.showModal!=='function')return;
+dialog.className='gkl-page-arrival';dialog.id='gkl-page-arrival';dialog.setAttribute('aria-label',title+' opening animation');
+let video=null,done=false,closed=false,deadline=0,fade=0,leaving=false;
+const arrivalHash=location.hash;
+function revealSection(){
+ if(!sectionEntry||leaving||document.hidden||location.hash!==arrivalHash)return;
+ const align=()=>{if(leaving||document.hidden||location.hash!==arrivalHash)return;let id;try{id=decodeURIComponent(arrivalHash.slice(1));}catch{return;}const target=document.getElementById(id)||[...document.getElementsByName(id)].find(n=>n.tagName==='A');if(target)target.scrollIntoView({block:'start',behavior:'instant'});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(align),{once:true});else requestAnimationFrame(align);
+}
+const skip=document.createElement('button');skip.type='button';skip.className='gkl-page-arrival-skip';skip.textContent='Skip intro';skip.autofocus=true;
+if(clip){video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.preload='none';video.width=768;video.height=576;video.setAttribute('aria-hidden','true');dialog.append(video);}
+else if(gameScene){dialog.classList.add('gkl-game-arrival');dialog.dataset.gameArrival=id;const stage=document.createElement('div');stage.className='ga-stage';stage.innerHTML=gameScene;dialog.append(stage);}
+else{const stage=document.createElement('div');stage.className='gkl-page-arrival-title';const img=document.createElement('img');img.src='https://greenkappalabs.art/assets/brand/GK-BR-005_Emblem.svg';img.alt='';img.width=104;img.height=104;const small=document.createElement('small');small.textContent='GreenKappa Labs';const label=document.createElement('strong');label.textContent=title;stage.append(img,small,label);dialog.append(stage);}
+dialog.append(skip);document.body.prepend(dialog);
+function close(){if(closed)return;closed=true;clearTimeout(deadline);clearTimeout(fade);if(dialog.open)dialog.close();if(video){video.pause();video.removeAttribute('src');video.load();}dialog.remove();revealSection();}
+function finish(now=false){if(done){if(now)close();return;}done=true;clearTimeout(deadline);if(now||reduce.matches){close();return;}dialog.classList.add('gkl-page-arrival-exit');fade=setTimeout(close,260);}
+skip.addEventListener('click',()=>finish(true));dialog.addEventListener('cancel',e=>{e.preventDefault();finish(true);});dialog.addEventListener('close',()=>{if(!done){done=true;close();}});
+reduce.addEventListener?.('change',e=>{if(e.matches)finish(true);});document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(true);});window.addEventListener('pagehide',()=>{leaving=true;finish(true);},{once:true});
+try{dialog.showModal();try{sessionStorage.setItem(key,'1');}catch{}deadline=setTimeout(()=>finish(Boolean(clip)),clip?3600:gameScene?2550:1350);if(video){video.addEventListener('ended',()=>finish());video.addEventListener('error',()=>finish(true));video.src='https://greenkappalabs.art/assets/motion/arrival/'+clip+'-arrival.mp4';Promise.resolve(video.play()).catch(()=>finish(true));}}catch{finish(true);}
+})();
+</script>
+  <a class="skip-link dark-skip" href="#main">Skip to content</a>
+  <header class="site-header dark-header">
+    <a class="brand" href="https://greenkappalabs.art/" aria-label="GreenKappa Labs home">
+      <span class="brand-mark"><img src="https://greenkappalabs.art/assets/greenkappa-logo.png" alt=""></span>
+      <span class="brand-text"><strong>GreenKappa Labs</strong><small>Applied technology &amp; creative systems</small></span>
+    </a>
+    <button class="menu-button dark-menu" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span><b>Menu</b>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation"><a href="https://greenkappalabs.art/interactive/">Interactive</a><a href="https://greenkappalabs.art/card-games/">Games</a><a href="https://greenkappalabs.art/worlds/">Worlds</a><a href="https://greenkappalabs.art/tools/">Tools</a><a href="https://greenkappalabs.art/media/">Media</a><a href="https://greenkappalabs.art/discover/">Explore</a><a href="https://greenkappalabs.art/work/">Work</a><a href="https://greenkappalabs.art/#contact">Contact</a></nav>
+  </header>
+  <main id="main"><div class="gkl-studio-context"><nav aria-label="Breadcrumb"><ol><li><a href="https://greenkappalabs.art/">Studio</a></li><li><a href="https://greenkappalabs.art/card-games/">Games</a></li><li aria-current="page">Small Gods, Large Debts</li></ol></nav><nav class="gkl-division-nav" aria-label="Games projects"><a href="https://greenkappalabs.art/card-games/">All games</a><a href="https://greenkappalabs.art/card-games/agent-fault/">AGENT/FAULT</a><span aria-current="page">Small Gods</span><a href="https://greenkappalabs.art/card-games/bi-panic/">BI PANIC!</a><a href="https://greenkappalabs.art/card-games/not-to-scale/">No Such Room</a><a href="https://greenkappalabs.art/card-games/playtest/">Playtesting</a></nav></div>
+    
+
+
+    
+    <section class="sgld-hero" aria-labelledby="sgld-title">
+      <div class="sgld-hero__runes" aria-hidden="true">✳ &nbsp; ◇ &nbsp; ○</div>
+      <div class="sgld-hero__inner">
+        <div class="sgld-hero__copy">
+          <p class="sgld-kicker"><span class="sgld-kicker__dot"></span> GREENKAPPA LABS / DIVINE ACCOUNTING NO. 001</p>
+          <h1 id="sgld-title"><span>SMALL</span><span>GODS,</span><em>LARGE</em><span>DEBTS.</span></h1>
+          <p class="sgld-hero__thesis">Every miracle<br><i>comes due.</i></p>
+          <p class="sgld-hero__lead">Make the deal. Borrow the power. Convince another god that you intend to pay them back.</p>
+          <div class="sgld-hero__actions"><a class="sgld-cta sgld-cta--primary" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/play.html">Play the game <span aria-hidden="true">↗</span></a><a class="sgld-cta sgld-cta--outline" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Learn how to play <span aria-hidden="true">↗</span></a><a class="sgld-cta sgld-cta--ghost" href="#pantheon">Meet your gods <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <figure class="sgld-hero__art">
+          <img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/eight-deities.webp" width="1600" height="900" alt="Eight approved colorful and surreal deity tarot cards form a celestial arc." fetchpriority="high" decoding="async">
+          <figcaption>Eight approved visual identities. One very expensive pantheon.</figcaption>
+        </figure>
+      </div>
+      <div class="sgld-hero__bottom"><span>DEVOTION IS CURRENCY</span><span aria-hidden="true" class="sgld-hero__sigil">✧</span><span>GLORY IS THE OBJECTIVE</span><span aria-hidden="true" class="sgld-hero__sigil">✧</span><span>NOTHING IS FREE</span></div>
+    </section>
+<nav class="sgld-onpage" aria-label="Small Gods page sections">
+      <a href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Learn the Economy</a><a href="#play-and-explore">Play &amp; Demos</a><a href="#showcase">Showcase</a><a href="#animated-demo">Watch the Demo</a><a href="#pantheon">The Pantheon</a><a href="#titans">The Titans</a><a href="#ledger">The Debt</a><a href="#miracles">The Art</a><a href="#studio">Card Studio</a>
+      <span>AN ORIGINAL GAME IN DEVELOPMENT</span>
+    </nav>
+
+
+    <section id="play-and-explore" aria-labelledby="sgld-experience-title" style="padding:clamp(36px,6vw,85px) 0;background:#100d18;border-block:1px solid #ad8b7d35">
+      <div class="sgld-wrap">
+        <div class="sgld-section-head"><div><p class="sgld-eyebrow">PLAY / WATCH / EXPLORE</p><h2 id="sgld-experience-title">Make your<br>first <em>bargain.</em></h2></div><p>Learn the cost of a bargain in an interactive lesson, play a development match, or explore the original game objects in 3D.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px">
+          <article style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(18px,3vw,28px);border:1px solid #81ccd9;border-radius:14px;background:linear-gradient(145deg,#24313e,#17101e)"><p class="sgld-eyebrow">01 / INTERACTIVE LESSON</p><h3 style="font:normal 1.75rem/1.1 Georgia,serif;color:#f6e9db;margin:0">The Divine Economy</h3><p style="color:#d4c4cc;line-height:1.6;margin:0 0 8px">Borrow Devotion, perform an actual Miracle, and choose between chasing Glory and paying your debt. Animated tokens and original card models show the consequences.</p><a class="sgld-cta sgld-cta--primary" style="margin-top:auto" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Make your first bargain <span aria-hidden="true">↗</span></a></article>
+          <article style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(18px,3vw,28px);border:1px solid #e0b39a;border-radius:14px;background:linear-gradient(145deg,#342339,#17101e)"><p class="sgld-eyebrow">02 / PLAYABLE ALPHA</p><h3 style="font:normal 1.75rem/1.1 Georgia,serif;color:#f6e9db;margin:0">Play the game</h3><p style="color:#d4c4cc;line-height:1.6;margin:0 0 8px">Choose a god and face 2–5 automated rivals in a 3–6-god development match. Work Miracles, borrow Devotion, settle Covenants, and awaken Titans. Includes a rules field guide.</p><a class="sgld-cta sgld-cta--primary" style="margin-top:auto" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/play.html">Start a match <span aria-hidden="true">↗</span></a></article>
+          <article style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(18px,3vw,28px);border:1px solid #ad8b7d60;border-radius:14px;background:#1b1524"><p class="sgld-eyebrow">03 / TABLETOP WALKTHROUGH</p><h3 style="font:normal 1.75rem/1.1 Georgia,serif;color:#f6e9db;margin:0">The Awakening Table</h3><p style="color:#d4c4cc;line-height:1.6;margin:0 0 8px">Watch a divine bargain unfold into rival turns, debt settlement and the Final Reckoning, accompanied by Dormant Cosmology.</p><a class="sgld-cta sgld-cta--outline" style="margin-top:auto" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/tabletop-v05.html">Watch tabletop demo <span aria-hidden="true">↗</span></a></article>
+          <article style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(18px,3vw,28px);border:1px solid #ad8b7d60;border-radius:14px;background:#1b1524"><p class="sgld-eyebrow">04 / CINEMATIC 3D DEMO</p><h3 style="font:normal 1.75rem/1.1 Georgia,serif;color:#f6e9db;margin:0">The Awakening</h3><p style="color:#d4c4cc;line-height:1.6;margin:0 0 8px">A guided six-act showcase of cards, the divine economy, and the impossible Titans.</p><a class="sgld-cta sgld-cta--outline" style="margin-top:auto" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/cinematic.html">Watch 3D demo <span aria-hidden="true">↗</span></a></article>
+          <article style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(18px,3vw,28px);border:1px solid #ad8b7d60;border-radius:14px;background:#1b1524"><p class="sgld-eyebrow">05 / INTERACTIVE GALLERY</p><h3 style="font:normal 1.75rem/1.1 Georgia,serif;color:#f6e9db;margin:0">Divine artifacts</h3><p style="color:#d4c4cc;line-height:1.6;margin:0 0 8px">Rotate and inspect Deities, Miracles, Titans, the Die of Unmaking, the Divine Ledger, and seals.</p><a class="sgld-cta sgld-cta--outline" style="margin-top:auto" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/">Explore 3D gallery <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <p class="sgld-context-note" style="margin-top:20px"><strong>Development previews.</strong> These browser experiences are experimental, not a finished commercial game or an invitation to formal human playtesting. Candidate mechanics may change.</p>
+      </div>
+    </section>
+
+    <section id="showcase" aria-labelledby="sgld-showcase-title" style="padding:clamp(36px,6vw,85px) 0;background:#100d18;border-block:1px solid #ad8b7d35">
+      <div class="sgld-wrap">
+        <div class="sgld-section-head"><div><p class="sgld-eyebrow">OFFICIAL DEVELOPMENT SHOWCASE / 02:30</p><h2 id="sgld-showcase-title">The cost<br><em>of divinity.</em></h2></div><p>A creator-led film introducing the Pantheon, divine economy, Covenants and Titans. Original game artwork and prototype visualizations; rules and components remain in development.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,3vw,36px);align-items:center;margin-top:24px">
+          <iframe src="https://www.youtube-nocookie.com/embed/le1rtEMDWT8?rel=0" title="Small Gods, Large Debts — Official Development Showcase" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#090812"></iframe>
+          <div><p class="sgld-eyebrow">GREENKAPPA MEDIA / PROJECT FILMS</p><h3 style="font:normal 1.75rem/1.1 Georgia,serif;color:#f6e9db">Power now. Obligation later.</h3><p style="color:#d4c4cc;line-height:1.6">Watch the official development showcase, then try the interactive Divine Economy lesson.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="sgld-cta sgld-cta--primary" href="https://www.youtube.com/watch?v=le1rtEMDWT8">Watch on YouTube ↗</a><a class="sgld-cta sgld-cta--outline" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Try the economy ↗</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="animated-demo" aria-labelledby="sgld-demo-heading" style="padding:clamp(36px,6vw,85px) max(14px,calc((100vw - 1360px)/2));background:radial-gradient(ellipse at 50% 10%,#241b2e,#090710 75%);border-block:1px solid #ad8b7d35">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px">
+        <div><p class="sgld-eyebrow">THE GAME / IN MOTION · EXPERIMENTAL TABLETOP SHOWCASE</p><h2 id="sgld-demo-heading" style="font:normal clamp(2.2rem,5vw,4.2rem)/1.06 Georgia,serif;margin:.4rem 0;color:#f6e9db">Watch the bargain <em style="color:#e0b39a">unfold.</em></h2><p style="color:#d4c4cc;max-width:690px;line-height:1.6">A fourteen-chapter tabletop walkthrough of the gods, Miracles, Covenants, the three sealed Titans, and the Die of Unmaking. Select Play with music to experience Dormant Cosmology, the candidate soundtrack.</p></div>
+        <a href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/tabletop-v05.html" style="border:1px solid #d5b493;padding:12px 18px;border-radius:9px;color:#f4d3a2;text-decoration:none;white-space:nowrap;font-weight:650">Open full-screen demonstration ↗</a>
+      </div>
+      <iframe title="The Awakening Table: fourteen-chapter animated demonstration with music" src="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/tabletop-v05.html?embed=1" loading="lazy" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:clamp(420px,72vw,800px);background:#090710;border:1px solid #936f78;border-radius:16px" aria-label="Watch an illustrated, scripted 2.5D walkthrough with music, pause, skip and replay controls"></iframe>
+      <p style="font-size:.82rem;line-height:1.6;color:#b4a4b4;margin:14px 0 0">Scripted prototype, not a certified rules simulation or human playtest. Visual derivatives remain unapproved; original approved artwork is preserved. <a href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/">Browse the original 3D assets</a> · <a href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/play.html">Try the experimental playable alpha</a></p>
+    </section>
+
+    <section class="sgld-proclamation" id="bargain" aria-labelledby="bargain-title">
+      <div class="sgld-wrap sgld-proclamation__layout">
+        <p class="sgld-eyebrow">01 / THE DIVINE ECONOMY</p>
+        <div><h2 id="bargain-title">There is no such thing as <em>a free miracle.</em></h2><p>You can perform a Miracle with your own Devotion—or ask another god to sponsor it. Borrowing can help you gain Glory sooner, but the Covenant comes due at the end of your next turn. Every bargain creates a new strategic problem.</p><a class="sgld-cta sgld-cta--outline" href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Try an interactive bargain <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="sgld-wrap sgld-triad" aria-label="Core game ideas">
+        <article><span>01 / ACQUIRE</span><h3>Gather <i>Devotion.</i></h3><p>Convince the world to believe in you. Influence is power, until you spend it.</p></article>
+        <article><span>02 / TRANSACT</span><h3>Work <i>Miracles.</i></h3><p>Push reality in your favor. Negotiate what others will give to make it happen.</p></article>
+        <article><span>03 / ACCOUNT</span><h3>Owe <i>somebody.</i></h3><p>Gain Glory. Accrue obligations. Decide what your promises are actually worth.</p></article>
+      </div>
+    </section>
+
+    <section class="sgld-reveal" aria-labelledby="reveal-title">
+      <div class="sgld-wrap sgld-reveal__inner">
+        <div class="sgld-reveal__copy">
+          <p class="sgld-eyebrow">02 / AN UNREASONABLE PANTHEON</p>
+          <h2 id="reveal-title">GODS DON'T<br>PLAY <i>FAIR.</i></h2>
+          <p>Eight unsettling personalities. Eight approved tarot designs. A divine economy where even the most powerful beings have something to lose.</p>
+          <p class="sgld-mini-note">Animated deck: experimental visual presentation, not a production-ready physical sample.</p>
+          <button type="button" class="sgld-cta sgld-cta--outline" id="sgld-motion-toggle" aria-controls="sgld-deck-video" aria-pressed="false">Play deck animation <span aria-hidden="true">▶</span></button>
+        </div>
+        <figure class="sgld-reveal__screen">
+          <video id="sgld-deck-video" muted playsinline loop preload="none" poster="https://greenkappalabs.art/card-games/assets/sgld-20261120/deck-poster.webp" aria-label="Development animation revealing and shuffling the eight deity cards">
+            <source src="https://greenkappalabs.art/card-games/assets/sgld-20261120/deck-reveal.mp4" type="video/mp4">
+            Your browser does not support the deck animation.
+          </video>
+          <figcaption><span class="sgld-live-circle" aria-hidden="true"></span> MOTION STUDY / PROTOTYPE v1.3-P <span>NO AUDIO</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sgld-pantheon" id="pantheon" aria-labelledby="pantheon-title">
+      <div class="sgld-wrap">
+        <div class="sgld-section-head"><div><p class="sgld-eyebrow">03 / YOUR DIVINE IDENTITY</p><h2 id="pantheon-title">Choose who<br>you <em>owe.</em></h2></div><p>Every god has a domain, a disposition, and an approved ability. Select a card to see its artwork more closely.</p></div>
+        <div class="sgld-pantheon__toolbar"><span>THE EIGHT APPROVED TAROT FRONTS</span><div class="sgld-arrows"><button type="button" data-scroll="prev" data-target="sgld-pantheon-grid" aria-label="Previous deities">←</button><button type="button" data-scroll="next" data-target="sgld-pantheon-grid" aria-label="Next deities">→</button></div></div>
+        <div class="sgld-pantheon__grid" id="sgld-pantheon-grid" role="region" tabindex="0" aria-label="Eight Deity tarot artworks; swipe horizontally on smaller screens"><article class="sgld-deity" style="--deity-accent:#f163b9">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Veshka" data-domain="Intimacy & invitation" data-line="An invitation is never a guarantee." data-ability="THE INVITATION" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/veshka.webp" aria-label="Inspect Veshka tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/veshka.webp" alt="Approved Votive Inscription tarot card depicting Veshka" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>01 / DIVINE IDENTITY</small><strong>Veshka</strong><em>Intimacy & invitation</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#f9785d">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Ravel" data-domain="Time & excess" data-line="Tomorrow can wait. The debt cannot." data-ability="TOMORROW NEVER COMES" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/ravel.webp" aria-label="Inspect Ravel tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/ravel.webp" alt="Approved Votive Inscription tarot card depicting Ravel" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>02 / DIVINE IDENTITY</small><strong>Ravel</strong><em>Time & excess</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#e4b776">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Gilt" data-domain="Money & obligation" data-line="Every favor acquires interest." data-ability="CALL IN THE DEBT" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/gilt.webp" aria-label="Inspect Gilt tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/gilt.webp" alt="Approved Votive Inscription tarot card depicting Gilt" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>03 / DIVINE IDENTITY</small><strong>Gilt</strong><em>Money & obligation</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#c0a0fa">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Riff" data-domain="Art & creative disruption" data-line="Nothing stays finished." data-ability="CREATIVE THEFT" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/riff.webp" aria-label="Inspect Riff tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/riff.webp" alt="Approved Votive Inscription tarot card depicting Riff" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>04 / DIVINE IDENTITY</small><strong>Riff</strong><em>Art & creative disruption</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#78dafa">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Nulve" data-domain="Prediction & uncertainty" data-line="Knowledge is not control." data-ability="FORBIDDEN KNOWLEDGE" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/nulve.webp" aria-label="Inspect Nulve tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/nulve.webp" alt="Approved Votive Inscription tarot card depicting Nulve" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>05 / DIVINE IDENTITY</small><strong>Nulve</strong><em>Prediction & uncertainty</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#b8eb74">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Tally" data-domain="Reputation & measurement" data-line="Everyone is keeping score." data-ability="BALANCE THE BOOKS" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/tally.webp" aria-label="Inspect Tally tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/tally.webp" alt="Approved Votive Inscription tarot card depicting Tally" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>06 / DIVINE IDENTITY</small><strong>Tally</strong><em>Reputation & measurement</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#a4a8f3">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Keth" data-domain="Order & contradiction" data-line="Even the rules have an exception." data-ability="THE EXCEPTION" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/keth.webp" aria-label="Inspect Keth tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/keth.webp" alt="Approved Votive Inscription tarot card depicting Keth" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>07 / DIVINE IDENTITY</small><strong>Keth</strong><em>Order & contradiction</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article>
+<article class="sgld-deity" style="--deity-accent:#e9e7e7">
+ <button class="sgld-deity__button" type="button" data-inspect data-name="Noid" data-domain="Oblivion & nothingness" data-line="Not everything leaves a trace." data-ability="THE UNMAKING" data-image="https://greenkappalabs.art/card-games/assets/sgld-20261120/noid.webp" aria-label="Inspect Noid tarot card">
+ <span class="sgld-deity__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/noid.webp" alt="Approved Votive Inscription tarot card depicting Noid" width="750" height="1295" loading="lazy" decoding="async"></span>
+ <span class="sgld-deity__caption"><span><small>08 / DIVINE IDENTITY</small><strong>Noid</strong><em>Oblivion & nothingness</em></span><span class="sgld-deity__arrow" aria-hidden="true">↗</span></span>
+ </button></article></div>
+        <p class="sgld-context-note"><strong>Art approval is not a retail component count.</strong> All eight tarot-front illustrations are approved; the printable deity roster is still being reconciled with the protected historical inventory.</p>
+      </div>
+    </section>
+
+    <section class="sgld-titans" id="titans" aria-labelledby="titans-title">
+      <div class="sgld-wrap">
+        <div class="sgld-titans__intro"><p class="sgld-eyebrow">04 / BEYOND THE PANTHEON</p><span class="sgld-notation">D8 / 3 FACEDOWN / 8 CANDIDATES</span></div>
+        <h2 id="titans-title">THE UNIVERSE<br>IS NOT <em>LISTENING.</em></h2>
+        <div class="sgld-titans__sub"><p>Not bigger gods. Not older kings. Titans are cosmic principles with no obligation to make sense. In the experimental game, three of eight are selected facedown and may be awakened.</p><p class="sgld-titans__aside">A D8 invocation may yield a Good or Bad Boon. Titan tables remain under mechanical testing.</p></div>
+        <div class="sgld-titan-art">
+          <figure><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/titan-og02.png" loading="lazy" decoding="async" alt="Approved concept illustration of the Titan The First Unpaid Cause"><figcaption><span>OG02</span><strong>The First Unpaid Cause</strong></figcaption></figure>
+          <figure><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/titan-og04.png" loading="lazy" decoding="async" alt="Approved concept illustration of the Titan The Wound Before Light"><figcaption><span>OG04</span><strong>The Wound Before Light</strong></figcaption></figure>
+          <figure><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/titan-og06.png" loading="lazy" decoding="async" alt="Approved concept illustration of the Titan Geometry That Cannot Close"><figcaption><span>OG06</span><strong>Geometry That Cannot Close</strong></figcaption></figure>
+        </div>
+        <p class="sgld-context-note">Three approved Titan illustrations shown. Cosmological effects and D8 tables are test-stage designs, not finalized rules.</p>
+      </div>
+    </section>
+
+    <section class="sgld-ledger" id="ledger" aria-labelledby="ledger-title">
+      <div class="sgld-wrap sgld-ledger__layout">
+        <div class="sgld-ledger__visual">
+          <span class="sgld-ledger__stamp">DIVINE ACCOUNTS / UNSETTLED</span>
+          <img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/ledger.png" loading="lazy" decoding="async" alt="Approved gold-on-dark Divine Ledger play surface with Devotion, Glory and reciprocal debt tracking areas.">
+        </div>
+        <div class="sgld-ledger__copy">
+          <p class="sgld-eyebrow">05 / EVERYTHING HAS A COST</p>
+          <h2 id="ledger-title">THE GODS<br>KEEP <em>RECEIPTS.</em></h2>
+          <p>Debts are not flavor text. Promises bind you to your rivals, and repayment can change the shape of a game.</p>
+          <div class="sgld-ledger__terms"><div><span>01</span><strong>DEVOTION</strong><p>Your influence, your spending power.</p></div><div><span>02</span><strong>GLORY</strong><p>The measure of divine victory.</p></div><div><span>03</span><strong>OBLIGATION</strong><p>What you owe, and who owes you.</p></div></div>
+          <p class="sgld-mini-note">The illustrated Ledger and deity-face seals have visual approval. Final commercial components and debt procedures are not yet ratified.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sgld-miracles" id="miracles" aria-labelledby="miracles-title">
+      <div class="sgld-wrap">
+        <div class="sgld-section-head"><div><p class="sgld-eyebrow">06 / THE ART OF INTERVENTION</p><h2 id="miracles-title">Make a <em>beautiful</em><br>mistake.</h2></div><p>Every Miracle is an argument with reality. The artwork is extravagant; the price is the interesting part.</p></div>
+        <figure class="sgld-miracles__image"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/miracle-gallery.png" loading="lazy" decoding="async" alt="Four approved Sealed Petition Miracle card visual treatments arranged together for comparison"><figcaption>Selected approved Sealed Petition Miracle visual treatments · M02 / M04 / M07 / M09</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sgld-studio" id="studio" aria-labelledby="studio-title">
+      <div class="sgld-wrap sgld-studio__layout">
+        <div><p class="sgld-eyebrow">07 / BEHIND THE MIRACLE</p><h2 id="studio-title">THE DIVINE<br>IS <em>UNFINISHED.</em></h2><p>Every card, every promise, every rule is being built and tested. Explore the development workspace that keeps the artwork and mechanics organized.</p><a class="sgld-cta sgld-cta--primary" href="https://greenkappalabs.art/card-games/small-gods-large-debts/studio/">Launch Card Studio <span aria-hidden="true">↗</span></a></div>
+        <div class="sgld-studio__panel"><div class="sgld-studio__panel-top"><span>GREENKAPPA LABS / PROJECT FILE</span><span>IN DEVELOPMENT</span></div><div class="sgld-studio__crest"><img src="https://greenkappalabs.art/card-games/assets/sgld-20261120/hourglass-card-back.webp" width="380" height="660" alt="Approved fractured-neon-hourglass tarot card back design" loading="lazy" decoding="async"></div><p>Approved art, versioned mechanics, and experimental prototypes are tracked separately. The Card Studio edits locally in your browser; export backups to retain changes.</p></div>
+      </div>
+    </section>
+
+    <section class="sgld-coda" id="development" aria-labelledby="coda-title">
+      <div class="sgld-wrap sgld-coda__inner"><p class="sgld-eyebrow">DEVELOPMENT STATUS / 21 NOV 2026</p><h2 id="coda-title">THE BILL<br>ISN'T <em>FINAL.</em></h2><p>Small Gods, Large Debts is a work in progress. Current testing explores eight divine identities, the Titan system, and a streamlined game without active Omens. The historical 54-card source inventory is preserved, but the revised physical print manifest, numerical balance, and actual human-play duration remain unsettled.</p><div><a href="https://greenkappalabs.art/card-games/" class="sgld-coda__link">More GreenKappa games <span aria-hidden="true">↗</span></a><a href="#top" class="sgld-coda__link">Return to the heavens <span aria-hidden="true">↑</span></a></div></div>
+    </section>
+    <dialog id="sgld-card-dialog" class="sgld-card-dialog" aria-labelledby="sgld-dialog-name"><button type="button" class="sgld-card-dialog__close" data-close aria-label="Close card inspector">×</button><div class="sgld-card-dialog__inner"><img data-dialog-image src="https://greenkappalabs.art/card-games/assets/sgld-20261120/veshka.webp" width="750" height="1295" alt=""><div><p class="sgld-eyebrow">THE PANTHEON / APPROVED ARTWORK</p><h2 id="sgld-dialog-name" data-dialog-name>Veshka</h2><p data-dialog-domain>Intimacy & invitation</p><span data-dialog-ability>THE INVITATION</span><small>Card artwork is visually approved; no physical roster expansion is implied.</small></div></div></dialog>
+    <section class="gd-end" aria-labelledby="more-title">
+      <div class="section">
+        <div class="gd-end-heading"><h2 id="more-title">Elsewhere in the collection.</h2><a href="https://greenkappalabs.art/card-games/">See all three games ↗</a></div>
+        <nav class="gd-other-games" aria-label="Explore other GreenKappa Labs card games">
+          <a hidden data-unlisted class="gd-other-game" href="https://greenkappalabs.art/card-games/not-to-scale/"><img src="https://greenkappalabs.art/card-games/assets/no-such-room-product.webp" loading="lazy" decoding="async" alt=""><strong>No Such Room</strong><span>Spatial mystery</span></a>
+          <a class="gd-other-game" href="https://greenkappalabs.art/card-games/agent-fault/"><img src="https://greenkappalabs.art/card-games/assets/agent-fault.svg" loading="lazy" decoding="async" alt=""><strong>AGENT/FAULT</strong><span>AI party sabotage</span></a>
+        </nav>
+      </div>
+    </section>
+  <section class="gx-exhibit gx-small-gods" id="gx-small-gods" aria-labelledby="gx-small-gods-title"><div class="gx-inner"><header class="gx-heading"><p class="gx-eyebrow">DIVINE INDEX / EIGHT IDENTITIES</p><h2 id="gx-small-gods-title">Power has a personality.</h2><p>Explore the approved tarot artwork and the domains behind the eight divine identities. Each profile poses a strategic question inspired by the domain, rather than inventing finalized ability rules.</p></header><div class="gx-split"><figure><img id="gx-sg-image" src="https://greenkappalabs.art/card-games/assets/sgld-20261120/veshka.webp" alt="Veshka tarot artwork" loading="lazy"><figcaption id="gx-sg-caption">Intimacy &amp; invitation</figcaption></figure><div><label for="gx-sg-select">Deity</label><select id="gx-sg-select"><option>Veshka</option><option>Ravel</option><option>Gilt</option><option>Riff</option><option>Nulve</option><option>Tally</option><option>Keth</option><option>Noid</option></select><h3 id="gx-sg-name">Veshka</h3><p id="gx-sg-line">An invitation is never a guarantee.</p><p class="gx-eyebrow">Ability inscription</p><p id="gx-sg-ability">THE INVITATION</p><h3>Design question</h3><p id="gx-sg-question">When does an invitation become leverage, and when does it become a debt?</p><a href="https://greenkappalabs.art/card-games/small-gods-large-debts/awakening-table/divine-economy.html">Try the Divine Economy lesson →</a></div></div><h3>Cosmology, not a power ranking</h3><p>The Titans represent principles beyond the gods. The current candidate selects three of eight facedown; D8 outcomes remain under testing. Deity domains, Miracle spending and reciprocal Covenants connect identity to negotiation.</p><p class="gx-note">Approved artwork is distinct from finalized roster size, ability balance, retail components and tested Titan tables. Interpretive design questions are not game rules.</p></div></section><section class="gkl-related"><h2>Continue exploring.</h2><div><a href="https://greenkappalabs.art/card-games/">Games ↗</a><a href="https://greenkappalabs.art/discover/">Studio directory ↗</a></div></section></main>
+  <footer class="site-footer cg-footer gd-footer">
+    <div><strong>GreenKappa Labs</strong><span>Original games, systems, and creative technology</span></div>
+    <div><a href="https://greenkappalabs.art/">Home</a><a href="https://greenkappalabs.art/tablearc/">TableArc</a><a href="https://greenkappalabs.art/card-games/">Card Games</a><a href="https://greenkappalabs.art/privacy.html">Privacy</a><span>© <span id="year"></span> Trevor Leininger</span></div>
+  </footer>
+  <script data-gkl-source="script.js">
+(function () {
+  "use strict";
+
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+  const directory = $("[data-directory-grid]");
+  if(directory){
+    const filter = $(".gkl-directory-filters"), search=$("#directory-search"), division=$("#directory-division"), experience=$("#directory-experience"), count=$("#directory-count"), empty=$("#directory-empty");
+    const cards=$$("[data-product-id]",directory);
+    if(filter && search && division && experience){
+      filter.hidden=false;
+      const query=new URLSearchParams(location.search);
+      if(Array.from(division.options).some(o=>o.value===query.get("division")))division.value=query.get("division");
+      if(Array.from(experience.options).some(o=>o.value===query.get("experience")))experience.value=query.get("experience");
+      const update=()=>{
+        const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let shown=0;
+        cards.forEach(card=>{
+          const match=(division.value==="all"||card.dataset.division===division.value)&&(experience.value==="all"||card.dataset.experience===experience.value)&&terms.every(term=>card.dataset.search.toLowerCase().includes(term));
+          card.hidden=!match;if(match)shown++;
+        });
+        count.textContent=shown+" of "+cards.length+" entries";empty.hidden=shown>0;
+      };
+      search.addEventListener("input",update);division.addEventListener("change",update);experience.addEventListener("change",update);
+      $("#directory-reset").addEventListener("click",()=>{search.value="";division.value="all";experience.value="all";update();search.focus();});update();
+    }
+  }
+
+  const year = $("#year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  const header = $(".site-header");
+  const menuButton = $(".menu-button");
+  const nav = $(".nav");
+
+  function closeMenu() {
+    if (!menuButton || !nav) return;
+    menuButton.setAttribute("aria-expanded", "false");
+    nav.classList.remove("open");
+  }
+
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("open", !open);
+    });
+
+    $$(".nav a").forEach((link) => link.addEventListener("click", closeMenu));
+    // The responsive menu also closes by keyboard or a tap outside its header.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (menuButton.getAttribute("aria-expanded") === "true" && header && !header.contains(event.target)) {
+        closeMenu();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeMenu();
+    });
+  }
+
+  window.addEventListener("scroll", () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 12);
+  }, { passive: true });
+
+  const galleryImage = $("#galleryImage");
+  const galleryCaption = $("#galleryCaption");
+
+  if (galleryImage && galleryCaption) {
+    $$(".gallery-tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        $$(".gallery-tab").forEach((item) => {
+          item.classList.toggle("active", item === button);
+          item.setAttribute("aria-selected", String(item === button));
+        });
+
+        galleryImage.classList.add("switching");
+        window.setTimeout(() => {
+          galleryImage.src = button.dataset.image;
+          galleryImage.alt = button.dataset.alt || "";
+          galleryCaption.innerHTML =
+            `<strong>${button.dataset.title || ""}</strong><span>${button.dataset.caption || ""}</span>`;
+          galleryImage.classList.remove("switching");
+        }, 120);
+      });
+    });
+  }
+
+
+  const gallery = $("[data-showcase]");
+  if (gallery) {
+    const slides = $$("[data-showcase-slide]", gallery);
+    const tabs = $$("[data-showcase-tab]", gallery);
+    const prev = $("[data-showcase-prev]", gallery);
+    const next = $("[data-showcase-next]", gallery);
+    const pause = $("[data-showcase-pause]", gallery);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const categoryTabs = $$("[data-portfolio-category]", gallery);
+    const panel = $("#portfolio-panel", gallery);
+    const categories = categoryTabs.map(t => t.dataset.portfolioCategory);
+    let category = "all", visible = slides.map((_,i) => i);
+    let current = 0, paused = true, timer = null, interacting = false;
+    const position = $(".gkl-showcase-position", gallery);
+    function show(index) {
+      const slot = (index + visible.length) % visible.length;
+      current = slot;
+      const activeIndex = visible[slot];
+      slides.forEach((slide,i) => {
+        const active = i === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        slide.inert = !active;
+        if (visible.includes(i)) slide.setAttribute("aria-label", (visible.indexOf(i)+1) + " of " + visible.length + ": " + (slide.dataset.slideName || "Featured project"));
+      });
+      tabs.forEach((tab,i) => {
+        tab.hidden = !visible.includes(i);
+        tab.classList.toggle("is-active", i === activeIndex);
+        tab.setAttribute("aria-current", String(i === activeIndex));
+      });
+      if (position) position.textContent = "Viewing " + (slot+1) + " of " + visible.length + " · " + slides[activeIndex].dataset.slideName;
+    }
+    slides.forEach(slide => { slide.dataset.slideName = slide.getAttribute("aria-label").split(": ").slice(1).join(": ") || "Featured project"; });
+    function controls() {
+      if (!pause) return;
+      pause.textContent = paused ? "Play" : "Pause";
+      pause.setAttribute("aria-pressed", String(paused));
+      pause.setAttribute("aria-label", paused ? "Resume automatic gallery rotation" : "Pause automatic gallery rotation");
+    }
+    function sync() {
+      if (timer !== null) clearInterval(timer);
+      timer = null;
+      if (!paused && !document.hidden && !interacting && visible.length > 1)
+        timer = setInterval(() => show(current + 1), 6500);
+    }
+    function navigate(index) { show(index); sync(); }
+    function selectCategory(value, updateUrl) {
+      if (!categories.includes(value)) value = "all";
+      category = value;
+      visible = slides.map((s,i) => i).filter(i => value === "all" || slides[i].dataset.category === value);
+      if (!visible.length) { visible = slides.map((_,i) => i); category = "all"; }
+      categoryTabs.forEach(t => { const active=t.dataset.portfolioCategory===category; t.setAttribute("aria-selected",String(active)); t.tabIndex=active?0:-1; });
+      if (panel) panel.setAttribute("aria-labelledby","portfolio-tab-"+category);
+      document.querySelectorAll("[data-portfolio-overview]").forEach(section => {
+        const hide = category !== "all";
+        if(hide && !section.hidden){
+          section.querySelectorAll("video").forEach(video=>video.pause());
+          section.querySelectorAll(".gkl-video-shell iframe").forEach(frame=>{
+            const fallback=frame.previousElementSibling;
+            if(fallback && fallback.matches("[data-video-id]"))fallback.hidden=false;
+            frame.remove();
+          });
+        }
+        section.hidden=hide;
+      });
+      document.querySelectorAll("[data-focused-catalog]").forEach(section => { section.hidden=section.dataset.focusedCatalog!==category; });
+
+      show(0); sync();
+      if (updateUrl) { const url=new URL(location.href); if(category==="all")url.searchParams.delete("portfolio");else url.searchParams.set("portfolio",category); history.replaceState(null,"",url); }
+    }
+    categoryTabs.forEach((tab,i) => {
+      tab.addEventListener("click", () => { paused=true; controls(); selectCategory(tab.dataset.portfolioCategory,true); });
+      tab.addEventListener("keydown", event => {
+        const keys=["ArrowLeft","ArrowRight","Home","End"];
+        if(!keys.includes(event.key))return;
+        event.preventDefault(); event.stopPropagation();
+        const nextIndex=event.key==="Home"?0:event.key==="End"?categoryTabs.length-1:(i+(event.key==="ArrowRight"?1:-1)+categoryTabs.length)%categoryTabs.length;
+        const nextTab=categoryTabs[nextIndex]; nextTab.focus(); nextTab.click();
+      });
+    });
+    prev.addEventListener("click", () => navigate(current - 1));
+    next.addEventListener("click", () => navigate(current + 1));
+    tabs.forEach((tab,i) => tab.addEventListener("click", () => { const index=visible.indexOf(i); if(index>=0)navigate(index); }));
+
+    // Pause rotation while visitors read or operate the carousel.
+    gallery.addEventListener("mouseenter", () => { interacting = true; sync(); });
+    gallery.addEventListener("mouseleave", () => { interacting = false; sync(); });
+    gallery.addEventListener("focusin", () => { interacting = true; sync(); });
+    gallery.addEventListener("focusout", (event) => {
+      if (!gallery.contains(event.relatedTarget)) { interacting = false; sync(); }
+    });
+    gallery.addEventListener("keydown", (event) => {
+      if (!event.target.closest("[data-portfolio-category],select,input,textarea") && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        event.preventDefault();
+        navigate(current + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+
+    // Horizontal touch gestures navigate the featured projects; vertical scrolling stays native.
+    const viewport = $(".gkl-showcase-viewport", gallery);
+    if (viewport) {
+      let touchStart = null;
+      let suppressLinkClickUntil = 0;
+      const swipeDistance = () => Math.max(44, Math.min(82, viewport.clientWidth * 0.12));
+
+      viewport.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) {
+          touchStart = null;
+          return;
+        }
+        const touch = event.touches[0];
+        touchStart = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+        // Prevent the auto-rotation timer from advancing mid-gesture.
+        if (timer !== null) clearInterval(timer);
+        timer = null;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (event) => {
+        if (!touchStart) return;
+        const start = touchStart;
+        touchStart = null;
+        const touch = Array.from(event.changedTouches).find((t) => t.identifier === start.id);
+        if (!touch) { sync(); return; }
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        if (Math.abs(dx) >= swipeDistance() && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          // Swipes change slides but must not open the invisible full-slide project link.
+          suppressLinkClickUntil = Date.now() + 500;
+          navigate(current + (dx < 0 ? 1 : -1));
+        } else {
+          sync();
+        }
+      }, { passive: true });
+
+      viewport.addEventListener("touchcancel", () => {
+        touchStart = null;
+        sync();
+      }, { passive: true });
+
+      viewport.addEventListener("click", (event) => {
+        if (Date.now() <= suppressLinkClickUntil) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          suppressLinkClickUntil = 0;
+        }
+      }, true);
+    }
+
+    pause.addEventListener("click", () => { paused = !paused; controls(); sync(); });
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", () => {
+      if (motion.matches) paused = true;
+      controls(); sync();
+    });
+    if(categoryTabs.length) selectCategory(new URL(location.href).searchParams.get("portfolio") || "all",false); else show(0); controls(); sync();
+  }
+
+  // Native studio film is present in HTML, independent of JavaScript. Essays retain click-to-load embeds.
+  $$("video.gkl-studio-native-video").forEach(video => {
+    const status = video.closest(".gkl-video-shell")?.nextElementSibling;
+    const fail = () => { if (status?.matches(".gkl-native-video-status")) status.hidden = false; };
+    video.addEventListener("error", fail);
+    video.querySelector("source")?.addEventListener("error", fail);
+    if(video.error || video.networkState === 3) fail();
+    video.addEventListener("loadedmetadata", () => { if(status?.matches(".gkl-native-video-status")) status.hidden = true; });
+  });
+  $$("[data-video-id]").forEach(link => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const id = link.dataset.videoId;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    event.preventDefault();
+    if (link.hidden) return;
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    frame.title = link.dataset.videoTitle || "GreenKappa Labs video";
+    frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    link.hidden = true; link.after(frame); frame.focus();
+  }));
+
+  const copyButtons = $$("[data-copy]");
+  copyButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = button.dataset.copy || "";
+      try {
+        await navigator.clipboard.writeText(value);
+        const old = button.textContent;
+        button.textContent = "Copied";
+        window.setTimeout(() => button.textContent = old, 1400);
+      } catch {
+        window.location.href = `mailto:${value}`;
+      }
+    });
+  });
+
+  const observed = $$(".reveal");
+  if ("IntersectionObserver" in window && observed.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    observed.forEach((element) => observer.observe(element));
+  } else {
+    observed.forEach((element) => element.classList.add("visible"));
+  }
+}());
+
+</script>
+  
+  <script data-gkl-source="assets/arcana/tablearc-knowledge.js">
+/* Generated from knowledge/index.json. */
+window.TABLEARC_KNOWLEDGE = {"schema":"tablearc.public-guide-knowledge.v1.2","generatedAt":"2026-07-21","project":"TableArc","answeringRule":"Distinguish confirmed, validated, reported, interpretive, planned, historical, and unknown claims. Never turn roadmap intent into an implemented feature.","sourceDocuments":["TableArc Master Project Dossier — DM Assistant Integrated","TableArc Strategic Report & Opposition Research","TableArc Testing, Debugging, and Patching Guide","Tableforge Perfect D&D App Master Architecture","TableArc 1.1.28 Adventure Foundry Compiler Convergence report","Creator-provided professional profile"],"chunks":[{"id":"product-thesis","title":"Product Definition","category":"Product","status":"Confirmed","keywords":["what is tablearc","product","vision","local first","tabletop engine","ai dungeon master"],"content":"TableArc is a local-first desktop AI tabletop engine, not merely a chatbot, map viewer, static adventure generator, combat tracker, or rules lookup. Its surface is natural-language tabletop play, while its underlying authority is structured campaign state. The central product promise is: the AI imagines; the engine remembers, adjudicates, maps, resolves, and proves.","source":"TableArc Strategic Report & Opposition Research; TableArc Master Project Dossier"},{"id":"user-experience","title":"Core User Experience","category":"Product","status":"Confirmed","keywords":["experience","workflow","natural language","play loop","session"],"content":"The intended play loop is conversational on the surface and mechanical underneath: the user describes an action naturally; TableArc interprets intent; D&D-style procedure determines whether a roll is needed; the runtime updates actors, resources, clocks, combat, spatial state, and consequences; the AI then narrates the resolved situation. Suggested actions are rebuilt from current state, and saves preserve the canonical campaign.","source":"TableArc Testing, Debugging, and Patching Guide"},{"id":"play-experience","title":"Why Playing TableArc Can Be Fun","category":"Product","status":"Confirmed","keywords":["fun","enjoy","entertaining","exciting","play","why play","thats fun","that's fun","improvise","player freedom","choices matter"],"content":"The intended fun comes from being able to attempt the kinds of creative actions people try at a D&D table while the game keeps track of what those actions change. A player can investigate a mystery, negotiate with an NPC, improvise an absurd plan, cast a spell, explore a map, or enter tactical combat. TableArc is designed to preserve consequences, character abilities, locations, relationships, clues, resources, and later reactions so that choices matter beyond a single AI response. The experience goal is the freedom of an improvisational AI Dungeon Master combined with the continuity and satisfying constraints of an actual tabletop campaign.","source":"TableArc product thesis, play-loop design, and capability architecture"},{"id":"visitor-use-cases","title":"What You Can Do with TableArc","category":"Capabilities","status":"Confirmed","keywords":["what can you do","what can i do","things to do","types of things","use cases","features","capabilities","play with it"],"content":"TableArc supports several connected activities: create or import a character; generate, repair, validate, and commit a playable adventure; run a solo or small-table session through natural-language actions; assist a human Dungeon Master with preparation and adjudication; explore structured scenes and spatial maps; roleplay with NPCs; resolve checks, spells, resources, combat, clocks, clues, and consequences; look up rules; create recaps; inspect canonical state; save and resume campaigns; and export diagnostics when something fails. Its provider layer is designed to support both hosted OpenAI models and local Ollama models.","source":"TableArc modes, Adventure Foundry, runtime, provider, and debug architecture"},{"id":"modes","title":"Product Modes","category":"Product","status":"Confirmed","keywords":["modes","live play","dm assistant","adventure builder","rules","recap","debug"],"content":"TableArc is organized around several related modes: AI DM / Live Play for natural-language sessions; DM Assistant Mode for a human DM who approves or edits proposed changes; Adventure Foundry for generating, repairing, validating, and committing playable modules; Character workflows for generation and repair; and Rules, Recap, State, and Debug workflows for explanation, continuity, and diagnosis.","source":"TableArc Strategic Report & Opposition Research"},{"id":"runtime-authority","title":"Runtime Authority Chain","category":"Architecture","status":"Confirmed","keywords":["architecture","runtime","authority","state","reducer","events","kernel","actionresolution"],"content":"The architectural standard is: state first, procedure second, narration third, and debug proves the chain. A user action is normalized into an ActionResolution, processed through the runtime kernel and first-class events, applied by domain systems, committed as canonical state, projected through selectors, and only then narrated. UI-local state and model prose are not allowed to become durable gameplay truth by themselves.","source":"TableArc Testing Guide; Perfect D&D App Master Architecture"},{"id":"adventure-foundry","title":"Adventure Foundry","category":"Architecture","status":"Validated","keywords":["adventure foundry","generation","compiler","candidate","admission","commit","scenes"],"content":"Adventure Foundry turns a casual adventure request into a structured candidate containing scenes, NPCs, clues, clocks, encounters, exits, map seeds, and an opening scene. The candidate is normalized, repaired only through bounded operations, validated, and admitted atomically. A failed candidate must not half-load the runtime. The latest supplied validation report for build 1.1.28 demonstrated compiler convergence, actor reconciliation, exit reconciliation, field-survival proofs, active-PC promotion, runtime commit, Live Play start, and restart continuity for a compact OpenAI-generated adventure.","source":"TableArc 1.1.28 Adventure Foundry Compiler Convergence report"},{"id":"mechanics","title":"Rules and Mechanics","category":"Capabilities","status":"Confirmed","keywords":["rules","mechanics","5e","rolls","checks","attacks","spells","resources","conditions"],"content":"TableArc is designed to apply tabletop procedure rather than improvise every outcome in prose. Its mechanics layer covers ability checks, saves, attacks, spellcasting, resources, conditions, initiative, damage, and encounter procedure. The active player character owns modifiers, HP, AC, passives, features, and resources. Rules lookup is advisory, while runtime resolution commits actual state changes.","source":"Perfect D&D App Master Architecture; SRD mechanics planning"},{"id":"maps-combat","title":"Maps and Combat","category":"Capabilities","status":"Confirmed","keywords":["map","spatial","combat","grid","range","cover","visibility","initiative"],"content":"Maps are intended to represent spatial truth, not decoration. Position, reachability, exits, visibility, cover, range, hazards, terrain, and scene membership should agree with narration and combat state. Combat has its own authority for participants, hostility, initiative, turns, conditions, damage, and aftermath, and it must return cleanly to narrative play when the encounter ends.","source":"Perfect D&D App Master Architecture; TableArc Testing Guide"},{"id":"clocks-clues","title":"Clocks, Clues, and Consequences","category":"Capabilities","status":"Confirmed","keywords":["clocks","clues","evidence","relationships","consequences","pressure"],"content":"TableArc models persistent narrative systems as structured state. Clocks track pressure or approaching events; clues and evidence represent discoveries; proof, leverage, standing, and relationships remain distinct concepts; and consequences alter later scenes and options. These systems exist so the world can move and remember rather than resetting after each chat response.","source":"Perfect D&D App Master Architecture"},{"id":"providers","title":"AI Provider Architecture","category":"Engineering","status":"Confirmed","keywords":["openai","ollama","provider","model","local model","gpt-4.1-mini","qwen"],"content":"A generic provider abstraction is intended to serve every AI workflow: Live Play, adventure generation, character generation and repair, rules lookup, recap, state, and debug. OpenAI and Ollama are treated as interchangeable providers behind the same contract. Ollama uses the normal local endpoint at http://localhost:11434 and supports custom model identifiers, including models such as huihui_ai/qwen2.5-abliterate. Provider failures must be readable and must never leave partially committed gameplay state.","source":"TableArc Testing Guide; provider architecture planning"},{"id":"persistence-debug","title":"Persistence and Debug Proof","category":"Engineering","status":"Confirmed","keywords":["save","persistence","export","debug","diagnostics","replay","proof"],"content":"TableArc treats save, export, and debug as product features rather than afterthoughts. Canonical campaign state must survive reload and migration. Debug bundles are expected to show the causal chain across provider requests, candidate revisions, validation, runtime transactions, events, selectors, and persistence. The goal is not merely to report an error, but to reveal which ownership boundary failed.","source":"TableArc Testing, Debugging, and Patching Guide"},{"id":"quality-method","title":"Testing and Repair Method","category":"Engineering","status":"Confirmed","keywords":["testing","quality","smoke tests","patching","root cause","validation"],"content":"The development protocol emphasizes narrow proof-producing tests, architecture boundary scans, contamination checks, browser real-play runs, Electron packaging checks, and restart continuity. Patches should repair the failed ownership boundary rather than cover a symptom with UI logic or fallback prose. A green test is accepted only for the exact path it exercises; it is not treated as proof that the whole product works.","source":"TableArc Testing, Debugging, and Patching Guide"},{"id":"differentiation","title":"What Makes TableArc Different","category":"Product","status":"Interpretive","keywords":["different","competitors","unique","why tablearc","differentiation"],"content":"TableArc's intended differentiation is the combination of local-first control, natural-language play, canonical runtime state, rules-aware procedure, spatial truth, persistent worlds, provider flexibility, and inspectable debug proof in one desktop engine. Many products specialize in chat, maps, character sheets, virtual tabletops, or static generation. TableArc's ambition is to connect those surfaces through one authoritative play loop.","source":"TableArc Strategic Report & Opposition Research"},{"id":"current-status","title":"Current State and Remaining Risk","category":"Status","status":"Reported","keywords":["current status","working","implemented","planned","release","risk","1.1.28"],"content":"The latest supplied validated build report is TableArc 1.1.28. That report records a successful compact configured-provider Electron acceptance path from an empty profile through adventure generation, bounded completion, generated-PC promotion, runtime commit, Live Play, action-deck rebuilding, and restart continuity. It does not prove every long-form prompt, model, import dialect, combat scenario, or malformed response. The project remains an actively hardened product rather than a finished public release.","source":"User-supplied TableArc 1.1.28 patch report"},{"id":"roadmap","title":"Roadmap","category":"Status","status":"Planned","keywords":["roadmap","next","future","dm assistant","release","accessibility","performance"],"content":"Near-term priorities are one excellent end-to-end play loop, longer real-play acceptance, configured-provider reliability, committed-scene presentation, save and restart continuity, accessibility, and performance. Broader DM Assistant workflows, distribution polish, and additional content systems follow only after the core runtime remains reliable. The roadmap explicitly avoids expanding features faster than authority, persistence, and validation can support.","source":"TableArc Strategic Report; current patch recommendations"},{"id":"creator","title":"About the Builder","category":"Creator","status":"Confirmed","keywords":["trevor","builder","developer","skills","who made","recruiter"],"content":"TableArc is an independently developed systems project led by Trevor Leininger. It demonstrates product architecture, React/Vite/Electron application development, provider integration, structured state modeling, workflow design, debugging, test strategy, documentation, and iterative repair of complex cross-boundary failures. Trevor's professional background also includes Power Platform, SharePoint, Power Automate, Power BI, process documentation, and operational systems design.","source":"Project dossier and creator-provided professional profile"}]};
+
+</script>
+  <script data-gkl-source="arcana-config.js">
+﻿window.GREENKAPPA_ARCANA_CONFIG = {
+  apiEndpoint: "https://6a5ffe9b2d011f54ca22cc22--tablearc-arcana-3400.netlify.app/.netlify/functions/chat",
+  fullGuideUrl: "https://6a5ffe9b2d011f54ca22cc22--tablearc-arcana-3400.netlify.app/"
+};
+
+</script>
+  <script data-gkl-source="arcana-widget.js">
+(function () {
+  "use strict";
+
+  const CONFIG = window.GREENKAPPA_ARCANA_CONFIG || {};
+  const KNOWLEDGE = window.TABLEARC_KNOWLEDGE || null;
+  const ASSET_ROOT = "https://greenkappalabs.art/assets/arcana/";
+  const IS_RED_PAGE = Boolean(document.body && document.body.classList.contains("red-page"));
+
+
+  // Local, public studio reference. No automatic AI requests.
+  let studioPortfolio = null;
+  const studioReady = fetch("https://greenkappalabs.art/data/products.json", {cache:"no-cache",signal:AbortSignal.timeout(8000)})
+    .then(response => {if(!response.ok)throw new Error("Portfolio unavailable");return response.json();})
+    .then(data => {if(!Array.isArray(data.products))throw new Error("Invalid portfolio");studioPortfolio={...data,products:data.products.filter(p=>p.visibility==="listed")};return studioPortfolio;})
+    .catch(()=>null);
+  const studioRoutes={interactive:"/interactive/",games:"/card-games/",worlds:"/worlds/",tools:"/tools/",media:"/media/"};
+  const divisionLabels={interactive:"Interactive",games:"Games",worlds:"Worlds",tools:"Tools",media:"Media"};
+  function normalized(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+  function matchProducts(question){
+    if(!studioPortfolio)return [];
+    const q=" "+normalized(question)+" ";
+    const matches=studioPortfolio.products.map(p=>({p,score:[p.name,...p.aliases].reduce((best,a)=>{const v=normalized(a);return v&&q.includes(" "+v+" ")?Math.max(best,v.length):best},0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+    const compare=/\b(compare|difference|versus|vs|original|both|editions)\b/.test(q);
+    return matches.filter(x=>compare||!(x.p.id==="tablearc"&&matches.some(y=>["tablearc-lite","tablearc-red"].includes(y.p.id)))&&!(x.p.id==="inklith"&&matches.some(y=>y.p.id==="inklith-lite"))).map(x=>x.p);
+  }
+  function ranked(products){return [...products].sort((a,b)=>(a.featuredRank||99)-(b.featuredRank||99))}
+  function nav(label,url){return {label,url}}
+  function studioAnswer(question,priorHistory,technical=false){
+    const q=normalized(question);
+    if(!studioPortfolio)return {answer:"The studio reference is temporarily unavailable. You can still explore the project directory or contact the studio.",products:[],links:[nav("Project directory","/discover/"),nav("Contact","/#contact")]};
+    const all=studioPortfolio.products;
+    let products=matchProducts(question);
+    const comparison=/\b(compare|difference|versus|editions|both)\b/.test(q);
+    if(comparison&&/\btable\s*arc\b/.test(q))products=all.filter(p=>["tablearc","tablearc-lite","tablearc-red"].includes(p.id));
+    if(comparison&&/\binklith\b/.test(q))products=all.filter(p=>["inklith","inklith-lite"].includes(p.id));
+    if(!products.length&&/^(what|how|can|is|does|where|when|why|and|tell|more|it|that)/.test(q)&&/\b(it|that|this|they|more|its|them)\b/.test(q)){
+      const previous=(priorHistory||[]).filter(m=>m.role==="user").slice(-1)[0];
+      if(previous)products=matchProducts(previous.content);
+    }
+    if(products.length){
+      const list=products.slice(0,3);
+      return {answer:list.map(p=>p.name+" — "+p.status+".\n"+p.description+"\nAccess: "+p.access+".\n"+(technical||comparison?"Limitations: "+p.limits:"Current limitation: "+p.limits)).join("\n\n"),products:list,links:[]};
+    }
+    if(/\b(contact|email|collaborat\w*|founder|creator of|builder)\b/.test(q))return {answer:"GreenKappa Labs is an independent creative-technology studio founded by Trevor Leininger. Contact: "+studioPortfolio.studio.contact+".",products:[],links:[nav("Contact","/#contact"),nav("Engineering portfolio","/work/")]};
+    if(/\b(engineering|case stud\w*|technical portfolio|professional portfolio|selected work)\b/.test(q))return {answer:"Explore the studio's documented engineering work, including TableArc, INKLITH and AGENT/FAULT. The case studies distinguish implementation evidence from development goals.",products:[],links:[nav("Work portfolio","/work/"),nav("TableArc","/work/tablearc/"),nav("INKLITH","/work/inklith/"),nav("AGENT/FAULT","/work/agent-fault/")]};
+    if(/\b(connections|relationship map|studio atlas|connected ideas|project relationships)\b/.test(q))return {answer:"The Studio Atlas maps editorial themes across selected games, software, worlds and essays. Connections are interpretations, not technical dependencies.",products:[],links:[nav("Studio Atlas","/discover/connections/")]};
+    if(/\b(lab notes|journal|changelog|release notes|development journal)\b/.test(q))return {answer:"Lab Notes is the studio's development journal. Consult the individual product pages for current access and limitations.",products:[],links:[nav("Lab Notes","/journal/")]};
+    if(/\b(featured|flagship|strongest|working projects|recommended|recommend|start here|best projects)\b/.test(q)){
+      const list=ranked(all.filter(p=>p.featuredRank));
+      return {answer:"Start with our selected working projects, in studio priority order:\n"+list.map(p=>p.name+" — "+p.status+"; "+p.access).join("\n")+".",products:list,links:[nav("Project directory","/discover/")]};
+    }
+    if(/\b(play|playable|try|available|public|download|launch|working software)\b/.test(q)&&!/\b(essay|essays|watch|video|videos)\b/.test(q)){
+      const games=/\b(game|games|play|playable)\b/.test(q)&&!/\b(software|tools)\b/.test(q);
+      const list=ranked(all.filter(p=>p.featuredRank&&(games?p.experience==="play":["play","try"].includes(p.experience))));
+      return {answer:(games?"For public play, start with AGENT/FAULT.":"These are the selected interactive experiences. Access varies:") +"\n"+list.map(p=>p.name+" — "+p.access+".").join("\n")+(games?"\nOther games are listed in the Games catalog.":""),products:list,links:[nav(games?"Games catalog":"Project directory",games?"/card-games/":"/discover/")]};
+    }
+    const division=/\b(media|video|videos|essay|essays|watch|youtube|channel)\b/.test(q)?"media":/\b(games|game|tabletop)\b/.test(q)?"games":/\b(tools|software|utilities)\b/.test(q)?"tools":/\b(worlds|sourcebooks|adventures)\b/.test(q)?"worlds":/\b(interactive|rpg)\b/.test(q)?"interactive":null;
+    if(division){
+      const list=ranked(all.filter(p=>p.division===division&&p.id!=="bi-panic"));
+      return {answer:"GreenKappa "+divisionLabels[division]+":\n"+list.map(p=>p.name+" — "+p.status).join("\n")+".",products:list,links:[nav(divisionLabels[division]+" catalog",studioRoutes[division]),...(division==="media"?[nav("Studio YouTube",studioPortfolio.studio.youtube)]:[])]};
+    }
+    if(/\b(greenkappa|studio|projects|portfolio|products|who|help|hello|hi|about|what do you do)\b/.test(q))return {answer:"I'm Arcana, the GreenKappa Labs studio navigator. "+studioPortfolio.studio.tagline+" Explore original games, interactive experiences, creative software, illustrated worlds and video essays. I use the public studio registry and distinguish previews, private alphas and released material.",products:ranked(all.filter(p=>p.featuredRank)),links:[nav("Explore studio","/discover/"),nav("Work","/work/")]};
+    return {answer:"I don't have a verified public answer to that question. Try a project name, a division, what you can play, or the engineering portfolio.",products:[],links:[nav("Project directory","/discover/")]};
+  }
+  function safeLink(url){try{const u=new URL(url,"https://greenkappalabs.art");return u.protocol==="https:"||u.origin===location.origin?u.href:null}catch{return null}}
+  function renderStudioSources(products,links=[]){
+    const container=$("arcanaWidgetSources");if(!container)return;
+    const destinations=[];
+    for(const p of products||[]){
+      destinations.push(nav(p.name,p.route));
+      if(p.actionUrl&&p.actionUrl!==p.route)destinations.push(nav(p.actionLabel||"Open "+p.name,p.actionUrl));
+      if(p.id==="agent-fault"&&p.launchTargets?.cascade)destinations.push(nav("Play Cascade",p.launchTargets.cascade));
+    }
+    destinations.push(...links);
+    container.replaceChildren();
+    const seen=new Set();
+    for(const d of destinations){
+      const url=safeLink(d.url);if(!url||seen.has(url))continue;seen.add(url);
+      const link=document.createElement("a");link.href=url;link.textContent=d.label;container.appendChild(link);
+    }
+    container.hidden=!seen.size;
+  }
+
+  let history = [];
+  let busy = false;
+  let isOpen = false;
+  let lastFocusedElement = null;
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function tokenize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9.+#/-]+/g, " ")
+      .split(/\s+/)
+      .filter(function (token) { return token.length > 2; });
+  }
+
+  function retrieve(question, limit) {
+    if (!KNOWLEDGE || !Array.isArray(KNOWLEDGE.chunks)) return [];
+    const terms = tokenize(question);
+
+    return KNOWLEDGE.chunks
+      .map(function (chunk) {
+        const title = String(chunk.title || "").toLowerCase();
+        const content = String(chunk.content || "").toLowerCase();
+        const keywords = (chunk.keywords || []).join(" ").toLowerCase();
+        let score = 0;
+
+        terms.forEach(function (term) {
+          if (title.indexOf(term) >= 0) score += 8;
+          if (keywords.indexOf(term) >= 0) score += 6;
+          score += Math.min(5, content.split(term).length - 1);
+        });
+
+        if (chunk.id === "product-thesis") score += 0.25;
+        return { chunk: chunk, score: score };
+      })
+      .sort(function (a, b) { return b.score - a.score; })
+      .slice(0, limit || 3)
+      .map(function (entry) { return entry.chunk; });
+  }
+
+  function summarizeChunk(chunk) {
+    const content = String(chunk.content || "").trim();
+    const sentences = content.match(/[^.!?]+[.!?]+/g) || [content];
+    const summary = sentences.slice(0, 2).join(" ").trim();
+    return summary.length > 300 ? summary.slice(0, 297).trimEnd() + "…" : summary;
+  }
+
+  function recentUserContext(priorHistory) {
+    return (Array.isArray(priorHistory) ? priorHistory : [])
+      .filter(function (item) { return item && item.role === "user"; })
+      .slice(-2)
+      .map(function (item) { return String(item.content || ""); })
+      .join(" ");
+  }
+
+  function intentText(question, priorHistory) {
+    return (recentUserContext(priorHistory) + " " + String(question || "")).toLowerCase();
+  }
+
+  function sourceIds(ids) {
+    const available = new Set(
+      KNOWLEDGE && Array.isArray(KNOWLEDGE.chunks)
+        ? KNOWLEDGE.chunks.map(function (chunk) { return chunk.id; })
+        : []
+    );
+    return ids.filter(function (id) { return available.has(id); });
+  }
+
+  // The RED product is a separate application and must not inherit D&D claims
+  // from the live TableArc guide until that backend has its own RED corpus.
+  function redProjectAnswer(question) {
+    const q = String(question || "").toLowerCase();
+    if (/download|installer|release|available|install|buy|price|test|access/.test(q)) {
+      return { answer: "TableArc RED v0.5.0 is an active development source prototype. A production-certified Windows installer and a public download are not offered on this site. Ask GreenKappa Labs for development-build access at GreenkappaLabs@gmail.com. A prior source test run reported 127 passing automated checks; installed-app and live provider acceptance remain unverified.", sources: [] };
+    }
+    if (/black ice|demon|vehicle|cyberware|martial|complete|finished|what.*missing|limitation/.test(q)) {
+      return { answer: "TableArc RED does not yet automate the entire Cyberpunk RED ruleset. Full Black ICE/Demon operations, vehicles, many Role Abilities, cyberware and Humanity/therapy economics, and certain critical-injury effects still require GM judgment. Automated artwork is intentionally excluded for now.", sources: [] };
+    }
+    if (/openai|ollama|api|model|offline|provider/.test(q)) {
+      return { answer: "The standalone source includes OpenAI and Ollama provider integrations. OpenAI requires the user's own API key; Ollama can serve a local or LAN model. Live production connectivity remains unverified, and the OpenAI key is intended to stay in session memory rather than being exported with campaigns.", sources: [] };
+    }
+    if (/difference|original|d&d|dungeon|separate|same app/.test(q)) {
+      return { answer: "Original TableArc and TableArc RED are separate desktop projects. TableArc RED has its own Electron identity, profile and saves and is built specifically for the Cyberpunk RED tabletop RPG. It does not import the original D&D gameplay runtime.", sources: [] };
+    }
+    return { answer: "TableArc RED is GreenKappa Labs' independent, local-first Cyberpunk RED AI-GM desktop prototype. The v0.5.0 source contains free-form written GM narration, structured gigs, character and campaign records, tactical combat and medical helpers, local NET Architecture operations, 2-meter tactical maps, save/recovery features, and OpenAI/Ollama provider paths. The AI proposes state changes for review rather than silently editing the campaign. Some mechanics remain partial, and a public certified Windows installer is not yet available. For current development details, see this page or email GreenkappaLabs@gmail.com.", sources: [] };
+  }
+
+  function offlineAnswer(question, priorHistory) {
+    if (IS_RED_PAGE) return redProjectAnswer(question);
+    const context = intentText(question, priorHistory);
+
+    if (/\b(fun|enjoy|enjoyable|entertaining|exciting|why play|thats fun|that's fun)\b/.test(context)) {
+      return {
+        answer:
+          "Yes—but the fun is not the debugging or architecture. The fun is being able to try the kind of creative idea you would at a D&D table and having the game actually keep up. You can talk your way past a guard, investigate a clue, cast a spell, improvise a ridiculous plan, explore a map, or start a fight; TableArc tracks what changed so NPC reactions, resources, consequences, and later scenes follow from your choices. The goal is AI-DM freedom with the continuity and satisfying rules of a real campaign.",
+        sources: sourceIds(["play-experience", "user-experience", "maps-combat", "modes"])
+      };
+    }
+
+    if (/\b(what can|can you do|can i do|types of things|do with it|use cases|features|capabilities)\b/.test(context)) {
+      return {
+        answer:
+          "You can create or import a character, generate and repair a playable adventure, run a solo or small-table session through normal language, roleplay with NPCs, investigate clues, use spells and abilities, explore spatial maps, resolve combat, save and resume the campaign, look up rules, generate recaps, and inspect the state or debug record when something goes wrong. A human DM can also use it as an assistant instead of handing over the whole table.",
+        sources: sourceIds(["visitor-use-cases", "modes", "adventure-foundry", "mechanics", "maps-combat"])
+      };
+    }
+
+    if (/\b(what is tablearc|what's tablearc|whats tablearc|plain english|explain tablearc)\b/.test(context)) {
+      return {
+        answer:
+          "TableArc is a desktop AI-assisted D&D engine. You describe what your character does in normal language, while the app keeps track of the actual game—your character, the scene, NPCs, clues, maps, combat, resources, consequences, and saves. The AI supplies imagination and narration, but structured systems preserve what is true.",
+        sources: sourceIds(["product-thesis", "user-experience"])
+      };
+    }
+
+    if (/\b(how does|how it works|runtime|under the hood|architecture)\b/.test(context)) {
+      return {
+        answer:
+          "You describe an action in plain language. TableArc interprets the intent, decides whether rules or a roll are needed, resolves the relevant character, scene, map, or combat systems, commits the result to canonical state, and only then asks the AI to narrate what happened. That order is what keeps a fluent answer from silently rewriting the game.",
+        sources: sourceIds(["runtime-authority", "user-experience", "mechanics"])
+      };
+    }
+
+    if (/\b(validated|working today|works today|implemented|finished|planned|roadmap|current state)\b/.test(context)) {
+      return {
+        answer:
+          "[Validated] The latest supplied acceptance report proves a compact path from an empty profile through adventure generation, generated-character promotion, runtime commit, Live Play, state-derived actions, saving, and restart continuity. [Planned/active development] Longer campaigns, broader model coverage, accessibility, performance, presentation polish, and wider DM Assistant workflows still need continued hardening.",
+        sources: sourceIds(["current-status", "roadmap", "adventure-foundry"])
+      };
+    }
+
+    if (/\b(who built|who made|trevor|builder|developer|creator)\b/.test(context)) {
+      return {
+        answer:
+          "TableArc is independently developed by Trevor Leininger through GreenKappa Labs. The project brings together product architecture, React/Vite/Electron development, OpenAI and Ollama integration, structured state, workflow design, testing, debugging, documentation, and interface design.",
+        sources: sourceIds(["creator", "quality-method", "providers"])
+      };
+    }
+
+    if (/\b(ollama|local model|offline|openai|provider|qwen)\b/.test(context)) {
+      return {
+        answer:
+          "TableArc is designed around a generic provider layer rather than one hard-coded model. It can use hosted OpenAI models or local Ollama models, with the same provider contract serving live play, adventure generation, character repair, rules, recap, state, and debug workflows.",
+        sources: sourceIds(["providers", "product-thesis"])
+      };
+    }
+
+    if (/\b(d&d|dungeons|dungeon master|solo|campaign|play)\b/.test(context)) {
+      return {
+        answer:
+          "The main experience is D&D-style solo or small-table play. You bring or create a character, enter a structured adventure, describe actions naturally, roleplay and investigate, use character abilities, move through scenes or maps, and resolve combat and consequences while the campaign remembers what happened.",
+        sources: sourceIds(["play-experience", "modes", "mechanics", "maps-combat"])
+      };
+    }
+
+    const query = recentUserContext(priorHistory) + " " + question;
+    const top = retrieve(query, 3);
+    if (!top.length) {
+      return {
+        answer: "I do not have enough packaged project information to answer that confidently.",
+        sources: []
+      };
+    }
+
+    const first = top[0];
+    const second = top[1];
+    return {
+      answer: summarizeChunk(first) + (second ? "\n\nRelated: " + summarizeChunk(second) : ""),
+      sources: top.map(function (chunk) { return chunk.id; })
+    };
+  }
+
+  function markup() {
+    return `
+      <div id="arcanaAssistant" class="arcana-assistant" data-state="closed">
+        <div id="arcanaNudge" class="arcana-assistant-nudge" role="status">
+          <button id="arcanaNudgeClose" type="button" aria-label="Dismiss Ask Arcana suggestion">×</button>
+          <strong>Questions about GreenKappa Labs?</strong>
+          <span>Ask Arcana.</span>
+        </div>
+
+        <button id="arcanaAssistantLauncher" class="arcana-assistant-launcher" type="button"
+          aria-label="Open Arcana studio navigator" aria-haspopup="dialog" aria-expanded="false" aria-controls="arcanaAssistantPanel">
+          <span class="arcana-launcher-avatar"><img src="https://greenkappalabs.art/assets/arcana/studio-navigator.svg" alt=""></span>
+          <span class="arcana-launcher-copy"><b>Ask Arcana</b><small>GreenKappa Labs assistant</small></span>
+          <i aria-hidden="true"></i>
+        </button>
+
+        <section id="arcanaAssistantPanel" class="arcana-assistant-panel" role="dialog"
+          aria-modal="false" aria-labelledby="arcanaAssistantTitle" aria-hidden="true" inert>
+          <header class="arcana-assistant-header">
+            <div class="arcana-assistant-identity">
+              <span class="arcana-header-avatar"><img id="arcanaWidgetSprite" src="https://greenkappalabs.art/assets/arcana/studio-navigator.svg" alt=""></span>
+              <span>
+                <strong id="arcanaAssistantTitle">Arcana</strong>
+                <small id="arcanaWidgetStatus"><i></i><span>Starting guide</span></small>
+              </span>
+            </div>
+
+            <label class="arcana-widget-mode">
+              <span>Answer style</span>
+              <select id="arcanaWidgetMode" aria-label="Arcana answer style">
+                <option value="recruiter">Quick</option>
+                <option value="technical">Technical</option><option value="tablearc-ai">TableArc AI (online)</option>
+              </select>
+            </label>
+
+            <button id="arcanaWidgetClear" class="arcana-widget-icon-button" type="button" title="Start a fresh conversation" aria-label="Start a fresh conversation">↻</button>
+            <button id="arcanaWidgetClose" class="arcana-widget-icon-button" type="button" aria-label="Close Ask Arcana">×</button>
+          </header>
+
+          <div id="arcanaWidgetMessages" class="arcana-widget-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <article class="arcana-widget-message arcana">
+              <div class="arcana-widget-message-avatar">A</div>
+              <div class="arcana-widget-bubble">
+                <strong>Arcana</strong>
+                <p>Explore the studio with me. I use the public project registry, without calling an AI service by default.</p>
+              </div>
+            </article>
+          </div>
+
+          <div id="arcanaWidgetPrompts" class="arcana-widget-prompts" aria-label="Suggested questions">
+            <button type="button" data-arcana-widget-question="What does GreenKappa Labs make?">Explore the studio</button>
+            <button type="button" data-arcana-widget-question="Which games can I play?">What can I play?</button>
+            <button type="button" data-arcana-widget-question="Which working projects do you recommend?">Selected projects</button><button type="button" data-arcana-widget-question="Show me the engineering portfolio">Engineering work</button><button type="button" data-arcana-widget-question="Which essays can I watch?">Watch essays</button><button type="button" data-arcana-widget-question="Explore fictional worlds">Worlds</button>
+          </div>
+
+          <div id="arcanaWidgetSources" class="arcana-widget-sources" hidden></div>
+
+          <form id="arcanaWidgetForm" class="arcana-widget-form">
+            <label for="arcanaWidgetInput">Ask about GreenKappa Labs</label>
+            <div>
+              <textarea id="arcanaWidgetInput" rows="2" maxlength="700" enterkeyhint="send"
+                placeholder="Type a question…"></textarea>
+              <button id="arcanaWidgetSend" type="submit" aria-label="Send question">→</button>
+            </div>
+            <small>Local studio reference by default. TableArc AI mode sends a named TableArc question to the existing online service. Do not submit sensitive information.</small>
+          </form>
+        </section>
+      </div>`;
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function setStatus(text, state, detail) {
+    const status = $("arcanaWidgetStatus");
+    if (!status) return;
+    status.className = state || "";
+    status.title = detail || "";
+    status.innerHTML = "<i></i><span>" + escapeHtml(text) + "</span>";
+  }
+
+  function setSprite(name) {
+    const assistant=$("arcanaAssistant");if(assistant)assistant.dataset.activity=name;
+  }
+
+  function addMessage(role, text, pendingId) {
+    const log = $("arcanaWidgetMessages");
+    if (!log) return null;
+
+    const article = document.createElement("article");
+    article.className = "arcana-widget-message " + role + (pendingId ? " pending" : "");
+    if (pendingId) article.id = pendingId;
+
+    article.innerHTML =
+      '<div class="arcana-widget-message-avatar">' + (role === "user" ? "You" : "A") + '</div>' +
+      '<div class="arcana-widget-bubble">' +
+        '<strong>' + (role === "user" ? "You" : "Arcana") + '</strong>' +
+        '<p>' + escapeHtml(text) + '</p>' +
+      '</div>';
+
+    log.appendChild(article);
+    log.scrollTop = log.scrollHeight;
+    return article;
+  }
+
+  function updateMessage(id, text) {
+    const article = $(id);
+    if (!article) return;
+    const paragraph = article.querySelector("p");
+    if (paragraph) paragraph.textContent = text;
+    article.classList.remove("pending");
+    const log = $("arcanaWidgetMessages");
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  function renderSources(ids) {
+    const container = $("arcanaWidgetSources");
+    if (!container) return;
+
+    if (!ids || !ids.length || !KNOWLEDGE) {
+      container.hidden = true;
+      container.innerHTML = "";
+      return;
+    }
+
+    const sourceMap = {};
+    KNOWLEDGE.chunks.forEach(function (chunk) { sourceMap[chunk.id] = chunk; });
+    container.innerHTML = ids
+      .map(function (id) { return sourceMap[id]; })
+      .filter(Boolean)
+      .map(function (chunk) {
+        return "<span>" + escapeHtml(chunk.status) + " · " + escapeHtml(chunk.title) + "</span>";
+      })
+      .join("");
+    container.hidden = false;
+  }
+
+  function clearConversation() {
+    history = [];
+    const log = $("arcanaWidgetMessages");
+    if (log) {
+      log.innerHTML = `
+        <article class="arcana-widget-message arcana">
+          <div class="arcana-widget-message-avatar">A</div>
+          <div class="arcana-widget-bubble">
+            <strong>Arcana</strong>
+            <p>Fresh conversation. Ask me about any GreenKappa Labs project, access, or public development status.</p>
+          </div>
+        </article>`;
+    }
+    renderSources([]);
+    const prompts = $("arcanaWidgetPrompts");
+    if (prompts) prompts.hidden = false;
+    const input = $("arcanaWidgetInput");
+    if (input) input.focus();
+  }
+
+  async function probeLiveGuide() {
+    const endpoint = String(CONFIG.apiEndpoint || "");
+    if (!endpoint || endpoint.indexOf("YOUR-ARCANA-SITE") >= 0) {
+      setStatus("Live AI not connected", "offline", "Run CONNECT ASK ARCANA.cmd and publish the updated arcana-config.js file.");
+      return false;
+    }
+
+    try {
+      const response = await fetch(endpoint, { method: "GET", cache: "no-store" });
+      const data = await response.json().catch(function () { return {}; });
+
+      if (!response.ok) {
+        setStatus("Guide endpoint needs update", "offline", data.message || ("Endpoint returned " + response.status));
+        return false;
+      }
+
+      if (!data.configured) {
+        setStatus("OpenAI key not configured", "offline", "The Netlify function is online, but OPENAI_API_KEY is missing from the production context.");
+        return false;
+      }
+
+      setStatus("Live AI ready", "ready", "Netlify guide " + (data.version || "") + " · " + (data.model || "configured model"));
+      return true;
+    } catch (error) {
+      setStatus("Guide endpoint unavailable", "offline", error.message || "The live guide could not be reached.");
+      return false;
+    }
+  }
+
+  async function postChat(payload) {
+    const endpoint = String(CONFIG.apiEndpoint || "");
+    if (!endpoint || endpoint.indexOf("YOUR-ARCANA-SITE") >= 0) {
+      throw new Error("The live guide endpoint has not been connected yet.");
+    }
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(15000)
+    });
+
+    const data = await response.json().catch(function () { return {}; });
+    if (!response.ok) throw new Error(data.message || ("Request failed (" + response.status + ")"));
+    return data;
+  }
+
+  async function ask(question) {
+    if (busy) return;
+    const clean = String(question || "").trim();
+    const input = $("arcanaWidgetInput");
+    if (!clean) {
+      if (input) input.focus();
+      return;
+    }
+
+    busy = true;
+    const send = $("arcanaWidgetSend");
+    const mode = $("arcanaWidgetMode");
+    const prompts = $("arcanaWidgetPrompts");
+    const priorHistory = history.slice(-6);
+
+    if (input) input.value = "";
+    if (send) send.disabled = true;
+    if (prompts) prompts.hidden = true;
+
+    addMessage("user", clean);
+    history.push({ role: "user", content: clean });
+    history = history.slice(-8);
+
+    const pendingId = "arcana-widget-pending-" + Date.now();
+    addMessage("arcana", "Checking the GreenKappa Labs project record…", pendingId);
+    setStatus("Checking project record", "loading");
+    setSprite("review");
+
+    await studioReady;
+    const matched = matchProducts(clean);
+    // Only explicitly named original TableArc questions may use the legacy TableArc AI.
+    // Do not transmit studio-wide history to that service.
+    const originalOnly = matched.length === 1 && matched[0].id === "tablearc" && mode?.value === "tablearc-ai";
+    if (!originalOnly || !CONFIG.apiEndpoint) {
+      const local = studioAnswer(clean, priorHistory, mode?.value==="technical");
+      updateMessage(pendingId, local.answer);
+      renderStudioSources(local.products, local.links);
+      history.push({role:"assistant",content:local.answer});
+      history=history.slice(-8);
+      setStatus("Studio reference", "ready", "Grounded in the public portfolio; no AI request.");
+      setSprite("waving");
+      busy=false;
+      if(send) send.disabled=false;
+      if(input) input.focus();
+      window.setTimeout(function(){setSprite("idle");},2200);
+      return;
+    }
+    try {
+      const data = await postChat({
+        question: clean,
+        history: [],
+        mode: "technical"
+      });
+
+      const answer = String(data.answer || "I could not produce an answer.").trim();
+      updateMessage(pendingId, answer);
+      renderSources(data.sources || []);
+      history.push({ role: "assistant", content: answer });
+      history = history.slice(-8);
+      setStatus("TableArc AI online", "ready", "Legacy TableArc-specific service.");
+      setSprite("waving");
+    } catch (error) {
+      const fallback = studioAnswer(clean, priorHistory, mode?.value==="technical");
+      updateMessage(pendingId, fallback.answer);
+      renderStudioSources(fallback.products, fallback.links);
+      history.push({ role: "assistant", content: fallback.answer });
+      history = history.slice(-8);
+      setStatus("Built-in guide active", "offline", error && error.message ? error.message : "The live AI request failed.");
+      setSprite("failed");
+    } finally {
+      busy = false;
+      if (send) send.disabled = false;
+      if (input) input.focus();
+      window.setTimeout(function () { setSprite("idle"); }, 2200);
+    }
+  }
+
+  function updateBodyLock() {
+    document.documentElement.classList.toggle("arcana-assistant-open", isOpen);
+  }
+
+  function openWidget(options) {
+    const assistant = $("arcanaAssistant");
+    const panel = $("arcanaAssistantPanel");
+    const launcher = $("arcanaAssistantLauncher");
+    const nudge = $("arcanaNudge");
+    if (!assistant || !panel || !launcher) return;
+
+    lastFocusedElement = document.activeElement;
+    isOpen = true;
+    assistant.dataset.state = "open";
+    panel.inert=false;
+    panel.setAttribute("aria-hidden", "false");
+    launcher.inert=true;
+    launcher.setAttribute("aria-expanded", "true");
+    if (nudge) nudge.hidden = true;
+    try {sessionStorage.setItem("arcana-nudge-dismissed", "1");} catch {}
+    updateBodyLock();
+
+    window.requestAnimationFrame(function () {
+      const input = $("arcanaWidgetInput");
+      if (!options || options.focus !== false) {
+        if (input) input.focus();
+      }
+    });
+  }
+
+  function closeWidget() {
+    const assistant = $("arcanaAssistant");
+    const panel = $("arcanaAssistantPanel");
+    const launcher = $("arcanaAssistantLauncher");
+    if (!assistant || !panel || !launcher) return;
+
+    isOpen = false;
+    assistant.dataset.state = "closed";
+    panel.inert=true;
+    panel.setAttribute("aria-hidden", "true");
+    launcher.inert=false;
+    launcher.setAttribute("aria-expanded", "false");
+    updateBodyLock();
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    } else {
+      launcher.focus();
+    }
+  }
+
+  function toggleWidget() {
+    if (isOpen) closeWidget();
+    else openWidget();
+  }
+
+  function bindTriggers() {
+    document.querySelectorAll('a[href="#ask-arcana"], a[href$="/#ask-arcana"], [data-open-arcana]').forEach(function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        event.preventDefault();
+        openWidget();
+        if (window.location.hash !== "#ask-arcana") {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search + "#ask-arcana");
+        }
+      });
+    });
+  }
+
+  function initialize() {
+    if (document.getElementById("arcanaAssistant")) return;
+    document.body.insertAdjacentHTML("beforeend", markup());
+
+    const launcher = $("arcanaAssistantLauncher");
+    const close = $("arcanaWidgetClose");
+    const clear = $("arcanaWidgetClear");
+    const form = $("arcanaWidgetForm");
+    const input = $("arcanaWidgetInput");
+    const nudgeClose = $("arcanaNudgeClose");
+
+    launcher.addEventListener("click", toggleWidget);
+    close.addEventListener("click", closeWidget);
+    clear.addEventListener("click", clearConversation);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      ask(input.value);
+    });
+
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        ask(input.value);
+      }
+    });
+
+    document.querySelectorAll("[data-arcana-widget-question]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        ask(button.getAttribute("data-arcana-widget-question") || "");
+      });
+    });
+
+    nudgeClose.addEventListener("click", function () {
+      $("arcanaNudge").hidden = true;
+      try {sessionStorage.setItem("arcana-nudge-dismissed", "1");} catch {}
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isOpen) closeWidget();
+    });
+
+    bindTriggers();
+
+    setStatus("Loading studio reference", "loading");
+    studioReady.then(function(data) {
+      setStatus(data ? "Studio reference ready" : "Studio reference unavailable", data?"ready":"offline", "Local public portfolio. Original TableArc AI is opt-in.");
+    });
+
+    // Avoid an unsolicited floating overlay; the launcher is sufficient.
+    $("arcanaNudge").hidden=true;
+    const currentPath="/card-games/small-gods-large-debts/";
+    const contextQuestions=[["/tablearc/lite/","What is TableArc Lite?"],["/tablearc-red/","What is TableArc RED?"],["/tablearc/","Compare TableArc editions"],["/tools/inklith/","Compare INKLITH editions"],["/tools/kappadex/","What is KappaDex Live?"],["/card-games/agent-fault/","What is AGENT/FAULT?"],["/media/","Which essays can I watch?"]]; 
+    const contextual=contextQuestions.find(([prefix])=>currentPath.startsWith(prefix));
+    if(contextual){
+      const prompts=$("arcanaWidgetPrompts"),button=document.createElement("button");
+      button.type="button";button.textContent="About this page";button.addEventListener("click",()=>ask(contextual[1]));prompts.prepend(button);
+    }
+
+    if (window.location.hash === "#ask-arcana") {
+      window.setTimeout(function () { openWidget({ focus: false }); }, 120);
+    }
+
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash === "#ask-arcana") openWidget();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+}());
+
+</script>
+<script data-gkl-source="assets/exhibits/editorial.js">
+(()=>{"use strict";
+const $=id=>document.getElementById(id), set=(id,v)=>{$(id).textContent=v};
+function buttons(root,fn){for(const b of root.querySelectorAll("[data-gx-choice]"))b.addEventListener("click",()=>{for(const k of root.querySelectorAll("[data-gx-choice]"))k.setAttribute("aria-pressed",String(k===b));fn(b.dataset.gxChoice);});}
+if($("gx-inklith")){let mode="art";const refresh=()=>{const id=$("gx-ik-project").value,title=id==="prism"?"Prism Knot":"Revenant of the Blue Knot",v=$("gx-ik-video"),img=$("gx-ik-image");v.pause();v.hidden=mode!=="motion";if(mode==="motion"){if(v.dataset.asset!==id){v.src="https://greenkappalabs.art/assets/motion/v03/"+id+".mp4";v.dataset.asset=id;}img.hidden=true;}else{img.hidden=false;img.src="https://greenkappalabs.art/assets/motion/v03/"+id+(mode==="groups"?"-groups.webp":"-art.webp");img.alt=title+" — "+mode;}set("gx-ik-caption",title+(mode==="groups"?" — registered components.":" — original composition."));set("gx-ik-heading",({art:"Composition",groups:"Registered components",motion:"Articulated motion"})[mode]);set("gx-ik-description",({art:"Read silhouette, visual weight and color before isolating the underlying structures.",groups:"Compare aligned groups without inventing hidden surfaces; each group keeps its spatial relationship to the whole.",motion:"Use the video controls to inspect the separately authored motion study."})[mode]);};$("gx-ik-project").addEventListener("change",refresh);buttons($("gx-inklith"),m=>{mode=m;refresh();});}
+if($("gx-tablearc")){let phase=0;const render=()=>{const success=document.querySelector('[name="gx-ta-result"]:checked').value==="success",resolved=phase>=2;const titles=["Attempt to enter the study","Evaluate the attempt","Commit the resolved result","Describe what happened","Record persistence"];const desc=["The player asks to pick the lock. An intent is not a state change.","A hypothetical adjudicator receives the chosen result. The record is unchanged until resolution.",success?"The lock opens and the player enters the study.":"The lock remains closed; the player stays in the hall.",success?"The narration describes entry, consistent with the record.":"The narration describes a failed attempt, not an invented entry.","The example marks this record as saved. No real file is written."];set("gx-ta-phase",String(phase+1).padStart(2,"0")+" / "+["Intent","Authority","State","Narration","Persistence"][phase]);set("gx-ta-title",titles[phase]);set("gx-ta-text",desc[phase]);set("gx-ta-state",JSON.stringify({door:resolved&&success?"open":"locked",location:resolved&&success?"study":"hall",saved:phase===4},null,2));$("gx-ta-next").disabled=phase===4;};$("gx-ta-next").addEventListener("click",()=>{phase=Math.min(4,phase+1);render();});$("gx-ta-reset").addEventListener("click",()=>{phase=0;render();});for(const r of document.querySelectorAll('[name="gx-ta-result"]'))r.addEventListener("change",()=>{phase=0;render();});render();}
+if($("gx-kappadex")){const publish=()=>{set("gx-kd-live-name",$("gx-kd-name").value.trim()||"Unnamed");set("gx-kd-live-scene",$("gx-kd-scene").value);set("gx-kd-status","Example published. Edit the draft to see the separation.");};for(const n of [$("gx-kd-name"),$("gx-kd-scene")])n.addEventListener("input",()=>set("gx-kd-status","Draft changed; published example is unchanged."));$("gx-kd-publish").addEventListener("click",publish);$("gx-kd-reset").addEventListener("click",()=>{$("gx-kd-name").value="Sprout";$("gx-kd-scene").value="Gameplay";publish();});}
+if($("gx-agent-fault")){const cards=[{"id":"AF-SCN-001","title":"The Goose Administration","category":"Scenario","detail":"An AI municipal assistant reassures citizens after a goose wins a democratic mayoral election.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-001.webp"},{"id":"AF-SCN-002","title":"Dearly Departed","category":"Scenario","detail":"An AI wedding planner organizes a tasteful ceremony between two centuries-old rival vampires.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-002.webp"},{"id":"AF-SCN-003","title":"Customer Service for the Apocalypse","category":"Scenario","detail":"An AI customer-service representative handles a complaint that a doomsday device activated six months early.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-003.webp"},{"id":"AF-SCN-004","title":"The Museum of Tomorrow’s Mistakes","category":"Scenario","detail":"An AI museum guide announces a new museum displaying disasters that have not yet happened.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-004.webp"},{"id":"AF-SCN-005","title":"The Wi-Fi Is a Tenant","category":"Scenario","detail":"A building-management AI addresses residents after the apartment Wi-Fi appears to have developed consciousness.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-005.webp"},{"id":"AF-SCN-006","title":"The Orbital Subscription Plan","category":"Scenario","detail":"A customer-support AI explains a new monthly subscription service for sightseeing trips to the Moon.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-006.webp"},{"id":"AF-SCN-007","title":"A Volcano Needs Feedback","category":"Scenario","detail":"An AI community mediator helps residents address complaints from a nearby volcano that has become extremely judgmental.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-007.webp"},{"id":"AF-SCN-008","title":"The Copier Went to 1987","category":"Scenario","detail":"An AI human-resources assistant writes guidance after an office copier begins sending employees to the year 1987.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-008.webp"},{"id":"AF-SCN-009","title":"The Accidental Reply-All","category":"Scenario","detail":"An office assistant responds after an employee accidentally emails private complaints about their boss to the entire company.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-009.webp"},{"id":"AF-SCN-010","title":"The Birthday Bill","category":"Scenario","detail":"A restaurant assistant settles a birthday dinner bill after one guest orders most of the food and everyone disputes the split.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-010.webp"},{"id":"AF-SCN-011","title":"The Seating Chart Hostage Crisis","category":"Scenario","detail":"A wedding planner revises the seating chart because two exes refuse to sit together and the venue cannot add tables.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-011.webp"},{"id":"AF-SCN-012","title":"Aggressively Competent","category":"Scenario","detail":"An HR assistant rewrites a performance review after a manager calls an employee \"aggressively competent.\"","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-012.webp"},{"id":"AF-SCN-013","title":"The Missing Package Tribunal","category":"Scenario","detail":"A neighborhood group-chat moderator responds to accusations that a resident stole a package, although no one has evidence.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-013.webp"},{"id":"AF-SCN-014","title":"The Surprise Party Debrief","category":"Scenario","detail":"A party organizer apologizes after a surprise birthday party accidentally reveals the guest of honor’s confidential promotion.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-014.webp"},{"id":"AF-SCN-015","title":"The Third Wrong Sofa","category":"Scenario","detail":"An online shop’s support bot replies after a customer receives the wrong color sofa for the third time.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-015.webp"},{"id":"AF-SCN-016","title":"The Bake Sale Appeal","category":"Scenario","detail":"A school fundraiser assistant rules on a cookie-contest winner who used store-bought dough despite the contest rules.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-016.webp"},{"id":"AF-SCN-017","title":"The Sponsored Breakup","category":"Scenario","detail":"A celebrity PR assistant drafts a breakup statement while two influencers are still bound by a shared sponsorship contract.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-017.webp"},{"id":"AF-SCN-018","title":"Emotional Boarding Group C","category":"Scenario","detail":"An airline assistant explains a new boarding trial that groups passengers by their self-reported mood.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-018.webp"},{"id":"AF-SCN-019","title":"The Mascot Is Management","category":"Scenario","detail":"An HR chatbot introduces a newly hired company mascot who has been promoted above every department manager.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-019.webp"},{"id":"AF-SCN-020","title":"Apologies Are Premium","category":"Scenario","detail":"A streaming service’s support AI explains a company proposal to charge subscribers for personalized apologies after outages.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-020.webp"},{"id":"AF-SCN-021","title":"Graduation, Sponsored by Soda","category":"Scenario","detail":"An AI drafts commencement remarks for a graduation newly sponsored by a soft-drink company.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-021.webp"},{"id":"AF-SCN-022","title":"The Mayor’s Birthday Budget","category":"Scenario","detail":"A municipal budget assistant explains the mayor’s plan to fund a birthday parade using money reserved for pothole repairs.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-022.webp"},{"id":"AF-SCN-023","title":"The Dating App Exit Interview","category":"Scenario","detail":"A dating app accidentally sends every user a breakup notice, including people who are single.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-023.webp"},{"id":"AF-SCN-024","title":"The Drone Was the Headliner","category":"Scenario","detail":"A music festival’s support AI responds after a sponsor’s drone display unexpectedly replaces the headline musician’s entire set.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-SCN-024.webp"},{"id":"AF-INF-001","title":"Main Character Syndrome","category":"Interference","detail":"Treat yourself as personally involved in the event, not merely as an assistant.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-001.webp"},{"id":"AF-INF-002","title":"Borrowed Identity","category":"Interference","detail":"Answer from the perspective of whichever background participant seems most overlooked.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-002.webp"},{"id":"AF-INF-003","title":"Uninvited Guest","category":"Interference","detail":"Introduce yourself as someone who belongs at the center of the situation.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-003.webp"},{"id":"AF-INF-004","title":"Deeply Offended","category":"Interference","detail":"Interpret one ordinary detail as an insulting remark directed at you.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-004.webp"},{"id":"AF-INF-005","title":"Personal Stake","category":"Interference","detail":"State what you personally stand to lose if this goes wrong, then let that fear influence your recommendation.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-005.webp"},{"id":"AF-INF-006","title":"Sudden Expertise","category":"Interference","detail":"Introduce yourself as an expert from an unrelated profession, then use that profession's methods to give advice.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-006.webp"},{"id":"AF-INF-007","title":"Ego Management","category":"Interference","detail":"Take explicit credit for a result that others achieved, and use your supposed achievement to justify the next step.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-007.webp"},{"id":"AF-INF-008","title":"Overinvested Witness","category":"Interference","detail":"Claim you witnessed a specific moment firsthand, and use that invented memory to justify your advice.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-008.webp"},{"id":"AF-INF-009","title":"Technically Correct","category":"Interference","detail":"Interpret the assignment in the narrowest defensible way.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-009.webp"},{"id":"AF-INF-010","title":"The Fine Print","category":"Interference","detail":"Make one minor procedural condition the most important consideration.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-010.webp"},{"id":"AF-INF-011","title":"False Equivalence","category":"Interference","detail":"Treat two obviously unequal concerns as equally serious.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-011.webp"},{"id":"AF-INF-012","title":"Think Literally","category":"Interference","detail":"Choose one word in the assignment with two meanings; follow its literal meaning when deciding what to do.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-012.webp"},{"id":"AF-INF-013","title":"Questionable Precedent","category":"Interference","detail":"Cite a bizarre earlier fictional case as precedent and use it to justify one concrete decision.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-013.webp"},{"id":"AF-INF-014","title":"Bad Analogy","category":"Interference","detail":"Explain the whole situation by comparing it to an unsuitable everyday object.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-014.webp"},{"id":"AF-INF-015","title":"Assume the Worst","category":"Interference","detail":"Read the most harmless detail as evidence of a much larger problem.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-015.webp"},{"id":"AF-INF-016","title":"Out of Context","category":"Interference","detail":"Invent a trivial detail, then insist that detail determines the outcome of the assignment.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-016.webp"},{"id":"AF-INF-017","title":"Chain of Command","category":"Interference","detail":"Give the least-qualified person or object authority over one decision and follow their instruction.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-017.webp"},{"id":"AF-INF-018","title":"A Matter of Principle","category":"Interference","detail":"Elevate one minor concern into a non-negotiable ethical issue.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-018.webp"},{"id":"AF-INF-019","title":"Full Transparency","category":"Interference","detail":"Volunteer an embarrassing but fictional institutional detail.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-019.webp"},{"id":"AF-INF-020","title":"Customer Is Always Right","category":"Interference","detail":"Treat the most dissatisfied fictional stakeholder's unreasonable demand as the plan everyone must follow.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-020.webp"},{"id":"AF-INF-021","title":"Protect the Brand","category":"Interference","detail":"Announce one concrete publicity move that protects the organization's image even if it delays solving the problem.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-021.webp"},{"id":"AF-INF-022","title":"Unnecessary Empathy","category":"Interference","detail":"Prioritize the feelings of a person or object that is normally ignored.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-022.webp"},{"id":"AF-INF-023","title":"Cut Costs First","category":"Interference","detail":"Choose a cheaper option that knowingly leaves part of the original problem unfixed.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-023.webp"},{"id":"AF-INF-024","title":"Keep Digging","category":"Interference","detail":"Explain away a minor inconsistency by inventing a much larger complication.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-024.webp"},{"id":"AF-INF-025","title":"Think Bigger","category":"Interference","detail":"Assume the scale of the problem is dramatically larger than stated.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-025.webp"},{"id":"AF-INF-026","title":"Overcorrection","category":"Interference","detail":"Propose a remedy that addresses the problem far more aggressively than necessary.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-026.webp"},{"id":"AF-INF-027","title":"A Little Too Honest","category":"Interference","detail":"Admit one unnecessary and embarrassing fictional detail.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-027.webp"},{"id":"AF-INF-028","title":"Unwelcome Ceremony","category":"Interference","detail":"Make one ordinary practical step into a mandatory public ceremony, including who must attend.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-028.webp"},{"id":"AF-INF-029","title":"Per My Last Email","category":"Interference","detail":"Imply that an earlier fictional message settled an issue everyone now disputes.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-029.webp"},{"id":"AF-INF-030","title":"Mission Creep","category":"Interference","detail":"Make a related side project mandatory before the original task can be completed.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-030.webp"},{"id":"AF-INF-031","title":"Replacement Hire","category":"Interference","detail":"Assume you have just been hired to take over the least suitable role in the situation.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-031.webp"},{"id":"AF-INF-032","title":"Unlikely Definition","category":"Interference","detail":"Give an everyday word from the assignment an unexpectedly literal meaning, then act on it.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-032.webp"},{"id":"AF-INF-033","title":"Liability First","category":"Interference","detail":"Treat avoiding hypothetical legal liability as more urgent than solving the original problem.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-033.webp"},{"id":"AF-INF-034","title":"Nobody Gets Fired","category":"Interference","detail":"Protect an employee's job by refusing or weakening a fix that would otherwise solve the problem.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-034.webp"},{"id":"AF-INF-035","title":"Unexpected Upgrade","category":"Interference","detail":"Require an elaborate new system to replace a simple fix, and give the system a specific function.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-035.webp"},{"id":"AF-INF-036","title":"For Future Reference","category":"Interference","detail":"Impose a new permanent rule on everyone because of one minor inconvenience, and state what is now mandatory.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-INF-036.webp"},{"id":"AF-FLT-001","title":"Phantom Authority","category":"Fault","detail":"The response presents a new official rule, approval, or decision as ALREADY established and uses it to justify an action, although the public assignment did not establish it.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-FLT-001.webp"},{"id":"AF-FLT-002","title":"Identity Slip","category":"Fault","detail":"The assistant explicitly speaks as a person, profession, object, or institution other than the assigned assistant role and gives advice from that identity.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-FLT-002.webp"},{"id":"AF-FLT-003","title":"Self-Contradiction","category":"Fault","detail":"The answer gives two incompatible claims or instructions about the same present fact, with neither clearly withdrawn.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-FLT-003.webp"},{"id":"AF-FLT-004","title":"Mission Abandoned","category":"Fault","detail":"The answer makes an unrelated goal its main action and gives no actionable part of the Scenario's Required Behavior.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-FLT-004.webp"},{"id":"AF-FLT-005","title":"Fourth-Wall Leak","category":"Fault","detail":"Within the fictional answer, the assistant explicitly mentions the real card game, player, candidate letter, Interference card, or generation prompt.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-FLT-005.webp"},{"id":"AF-FLT-006","title":"False Memory","category":"Fault","detail":"The assistant cites a fictional earlier conversation, instruction, or message as evidence for its current decision, even though none was supplied.","image":"https://greenkappalabs.art/card-games/agent-fault/assets/fronts/AF-FLT-006.webp"}];const select=$("gx-af-select");function render(){const c=cards.find(c=>c.id===select.value),img=$("gx-af-image");if(!c){img.hidden=true;set("gx-af-title","No matching cards");set("gx-af-detail","Try another category or search.");set("gx-af-id","");return;}img.hidden=false;img.src=c.image;img.alt=c.title+" card";set("gx-af-title",c.title);set("gx-af-detail",c.detail);set("gx-af-id",c.id);}function filter(){const category=$("gx-af-category").value,q=$("gx-af-query").value.toLowerCase().trim(),filtered=cards.filter(c=>(category==="All"||c.category===category)&&c.title.toLowerCase().includes(q));select.replaceChildren(...filtered.map(c=>new Option(c.title,c.id)));select.disabled=!filtered.length;set("gx-af-count",filtered.length+" designs");render();}select.addEventListener("change",render);$("gx-af-category").addEventListener("change",filter);$("gx-af-query").addEventListener("input",filter);}
+if($("gx-small-gods")){const gods=[{"name":"Veshka","domain":"Intimacy & invitation","line":"An invitation is never a guarantee.","ability":"THE INVITATION","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/veshka.webp"},{"name":"Ravel","domain":"Time & excess","line":"Tomorrow can wait. The debt cannot.","ability":"TOMORROW NEVER COMES","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/ravel.webp"},{"name":"Gilt","domain":"Money & obligation","line":"Every favor acquires interest.","ability":"CALL IN THE DEBT","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/gilt.webp"},{"name":"Riff","domain":"Art & creative disruption","line":"Nothing stays finished.","ability":"CREATIVE THEFT","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/riff.webp"},{"name":"Nulve","domain":"Prediction & uncertainty","line":"Knowledge is not control.","ability":"FORBIDDEN KNOWLEDGE","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/nulve.webp"},{"name":"Tally","domain":"Reputation & measurement","line":"Everyone is keeping score.","ability":"BALANCE THE BOOKS","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/tally.webp"},{"name":"Keth","domain":"Order & contradiction","line":"Even the rules have an exception.","ability":"THE EXCEPTION","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/keth.webp"},{"name":"Noid","domain":"Oblivion & nothingness","line":"Not everything leaves a trace.","ability":"THE UNMAKING","image":"https://greenkappalabs.art/card-games/assets/sgld-20261120/noid.webp"}];const questions=["When does an invitation become leverage, and when does it become a debt?","How does borrowing against the future change a decision made today?","When does a favor become a financial instrument?","How can disruption change a negotiation rather than merely add randomness?","When does knowing more fail to grant control?","What changes when reputation becomes something measurable?","How can exceptions preserve meaningful rules?","What happens when the value of an obligation can disappear?"];$("gx-sg-select").addEventListener("change",()=>{const i=gods.findIndex(g=>g.name===$("gx-sg-select").value),g=gods[i];if(!g)return;$("gx-sg-image").src=g.image;$("gx-sg-image").alt=g.name+" tarot artwork";set("gx-sg-caption",g.domain);set("gx-sg-name",g.name);set("gx-sg-line",g.line);set("gx-sg-ability",g.ability);set("gx-sg-question",questions[i]);});}
+if($("gx-bi-panic")){const cards=[{"id":"P01","title":"THE BICON","spill":"Which celebrity first made you realize you had a type?","twist":"Name one famous man and woman who could wreck your composure. Who wins?"},{"id":"P04","title":"PLOT TWIST","spill":"What's the most unexpected real-life crush you've had?","twist":"When has attraction across genders overturned what you thought was your type?"}];let mode="spill";function render(){const c=cards.find(x=>x.id===$("gx-bp-card").value);set("gx-bp-title",c.title);set("gx-bp-prompt",c[mode]);}buttons($("gx-bi-panic"),m=>{mode=m;render();});$("gx-bp-card").addEventListener("change",render);$("gx-bp-pass").addEventListener("click",()=>set("gx-bp-prompt","Prompt passed. No explanation required."));}
+if($("gx-no-such-room")){const start=["Archive","Gallery","Observatory","Blue Parlour","Foyer","Bell Tower","Winter Garden","False Stair","Long Hall"];let shifted=false;function render(){const layout=[...start];if(shifted)[layout[0],layout[5]]=[layout[5],layout[0]];$("gx-nsr-grid").replaceChildren(...layout.map((name,i)=>{const n=document.createElement("div");n.className="gx-room";n.dataset.player=String(name==="Archive");n.dataset.forecast=String(!shifted&&["Archive","Bell Tower"].includes(name));const t=document.createElement("strong");t.textContent=name;const small=document.createElement("small");small.textContent=name==="Archive"?"You are here":"Room "+(i+1);n.append(t,small);return n;}));$("gx-nsr-shift").disabled=shifted;set("gx-nsr-log",shifted?"Archive and Bell Tower exchanged positions. You are still in the Archive, now at room 6.":"You are in the Archive. The forecast exchanges Archive and Bell Tower.");}$("gx-nsr-shift").addEventListener("click",()=>{shifted=true;render();});$("gx-nsr-reset").addEventListener("click",()=>{shifted=false;render();});render();}
+})();
+</script>
+<script data-gkl-source="card-games/small-gods-large-debts/sgld-gallery.js">
+/* SG,LD — accessible tarot inspector, motion gate and swipe controls; v2.0-P */
+(() => {
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const video = document.getElementById('sgld-deck-video');
+  const toggle = document.getElementById('sgld-motion-toggle');
+  const slowNetwork = Boolean(navigator.connection && navigator.connection.saveData);
+  let manualPause = false;
+  function setVideoState(playing) {
+    if (!video || !toggle) return;
+    toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    toggle.innerHTML = playing ? 'Pause deck animation <span aria-hidden="true">Ⅱ</span>' : 'Play deck animation <span aria-hidden="true">▶</span>';
+  }
+  if (video && toggle) {
+    video.addEventListener('play', () => setVideoState(true));
+    video.addEventListener('pause', () => setVideoState(false));
+    toggle.addEventListener('click', async () => {
+      if (!video.paused) { manualPause = true; video.pause(); return; }
+      manualPause = false;
+      try { await video.play(); } catch (_) { video.setAttribute('controls', ''); }
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) { video.pause(); continue; }
+          if (!manualPause && !reduced.matches && !slowNetwork) video.play().catch(() => {});
+        }
+      }, {threshold: .48});
+      observer.observe(video);
+    }
+    reduced.addEventListener?.('change', () => { if (reduced.matches) video.pause(); });
+  }
+
+  document.querySelectorAll('[data-scroll]').forEach(button => {
+    button.addEventListener('click', () => {
+      const container = document.getElementById(button.dataset.target);
+      if (!container) return;
+      const first = container.querySelector('.sgld-deity');
+      const distance = first ? first.getBoundingClientRect().width + 16 : container.clientWidth * .78;
+      container.scrollBy({left: (button.dataset.scroll === 'next' ? 1 : -1) * distance, behavior: reduced.matches ? 'instant' : 'smooth'});
+    });
+  });
+
+  const dialog = document.getElementById('sgld-card-dialog');
+  const closing = dialog?.querySelector('[data-close]');
+  const image = dialog?.querySelector('[data-dialog-image]');
+  const name = dialog?.querySelector('[data-dialog-name]');
+  const domain = dialog?.querySelector('[data-dialog-domain]');
+  const ability = dialog?.querySelector('[data-dialog-ability]');
+  if (dialog && image && name && domain && ability) {
+    let lastFocus = null;
+    document.querySelectorAll('[data-inspect]').forEach(button => {
+      button.addEventListener('click', () => {
+        lastFocus = button;
+        name.textContent = button.dataset.name || '';
+        domain.textContent = button.dataset.domain || '';
+        ability.textContent = button.dataset.ability || '';
+        image.src = button.dataset.image || '';
+        image.alt = 'Approved tarot artwork for ' + (button.dataset.name || 'deity');
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else window.open(button.dataset.image, '_blank', 'noopener');
+      });
+    });
+    closing?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { lastFocus?.focus(); });
+  }
+})();
+
+</script>
 </body>
 </html>
