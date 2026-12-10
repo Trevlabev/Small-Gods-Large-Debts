@@ -46,17 +46,86 @@ function audit(pages,files,config,parseScript){
  return {errors:[...new Set(errors)],reports};
 }
 
+
+function inspectCss(css){
+ const clean=css.replace(/\/\*[\s\S]*?\*\//g,"");
+ return [...clean.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi)].map(m=>(m.slice(1).find(x=>x!==undefined)||"").trim()).filter(x=>x&&!/^(?:data:|#)/i.test(x));
+}
+// Deliberately lexical resolver for literal repository references, not an HTTP client.
+function resolveRef(raw,path,domain){
+ let value=raw.trim(),same=value.match(/^(?:https:)?\/\/([^/?#]+)([\s\S]*)$/i);
+ if(same){if(same[1].toLowerCase()!==domain.toLowerCase())return {external:value};value=same[2]||"/";}
+ else if(/^[a-z][a-z0-9+.-]*:/i.test(value))return {external:value};
+ let split=value.indexOf("#"),fragment=split<0?"":value.slice(split+1);
+ let urlPath=(split<0?value:value.slice(0,split)).split("?")[0];
+ try{fragment=decodeURIComponent(fragment);urlPath=decodeURIComponent(urlPath);}catch{return {invalid:true};}
+ if(!urlPath)return {file:path,fragment};
+ const parts=urlPath.startsWith("/")?[]:path.split("/").slice(0,-1);
+ for(const part of urlPath.split("/")){if(!part||part===".")continue;if(part===".."){if(!parts.length)return {invalid:true};parts.pop();}else parts.push(part);}
+ let file=parts.join("/");
+ if(!file||urlPath.endsWith("/"))file+=(file?"/":"")+"index.html";
+ return {file,fragment};
+}
+function expandedAudit(pages,styles,files,config,required,parseScript){
+ const result=audit(pages,files,config,parseScript);
+ const add=x=>result.errors.push(x);
+ const deps={};
+ for(const p of required)if(!files.has(p))add("Missing required page: "+p);
+ const scans=Object.fromEntries(Object.entries(pages).map(([p,h])=>[p,scan(h)]));
+ for(const [p,s] of Object.entries(scans)){
+ if(p.endsWith("/index.html")&&s.canonical!=="https://"+config.domain+"/"+p.slice(0,-10))add(p+": canonical mismatch");
+ for(const r of s.refs){
+ if(!/^(?:https:)?\/\//i.test(r.url))continue;
+ const dest=resolveRef(r.url,p,config.domain);
+ if(dest.invalid){add(p+": invalid same-origin URL "+r.url);continue;}
+ if(dest.file&&!files.has(dest.file))add(p+": unresolved absolute same-origin target "+dest.file);
+ if(dest.file&&dest.fragment&&scans[dest.file]&&!scans[dest.file].ids.includes(dest.fragment))add(p+": unresolved same-origin fragment "+r.url);
+ }
+ const studio=r=>/^https:\/\/greenkappalabs\.art(?:\/|$)/.test(r.url);
+ deps[p]={studioNavigation:[...new Set(s.refs.filter(r=>r.tag==="a"&&r.attr==="href"&&studio(r)).map(r=>r.url))].sort(),studioResources:[...new Set(s.refs.filter(r=>!(r.tag==="a"&&r.attr==="href")&&studio(r)).map(r=>r.url))].sort(),externalStyles:s.externalStyles,inlineScriptLiteralCandidates:s.studioLiteralCandidates};
+ }
+ const cssDeps={},cssSources={...styles};
+ for(const [p,html] of Object.entries(pages)){
+ const inline=[...html.replace(/<script\b[\s\S]*?<\/script>/gi,"").matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join("\n");
+ if(inline)cssSources[p]=inline;
+ }
+ for(const [p,css] of Object.entries(cssSources)){
+ cssDeps[p]=[];
+ for(const raw of [...new Set(inspectCss(css))].sort()){
+ const dest=resolveRef(raw,p,config.domain);
+ if(dest.invalid){add(p+": invalid CSS URL "+raw);continue;}
+ if(dest.file&&!files.has(dest.file))add(p+": missing CSS resource "+raw+" -> "+dest.file);
+ cssDeps[p].push({reference:raw,...dest});
+ }
+ }
+ result.errors=[...new Set(result.errors)];
+ return {...result,dependencies:{pages:deps,css:cssDeps}};
+}
+function fixtureAudit(expanded,parseScript){
+ const cfg={domain:"fixture.invalid",sections:1,scripts:1};
+ const pages={"index.html":'<html lang="en"><title>Fixture</title><link rel="canonical" href="https://fixture.invalid/"><section id="target"></section><script data-gkl-source="assets/motion/arrival/arrival.js"></script><a href="https://fixture.invalid/#target">Good</a></html>'};
+ const files=new Set(["index.html","style.css","image.png"]);
+ const ok=expanded(pages,{"style.css":"a{background:url(image.png)}"},files,cfg,["index.html"],parseScript);
+ if(ok.errors.length)throw Error("Positive fixture failed "+JSON.stringify(ok.errors));
+ const bad=expanded({"index.html":pages["index.html"].replace("#target","/missing/")},{"style.css":"a{background:url(missing.png)}"},files,cfg,["index.html","missing/index.html"],parseScript);
+ for(const expected of ["unresolved absolute same-origin target","missing CSS resource","Missing required page"])if(!bad.errors.some(x=>x.includes(expected)))throw Error("Negative fixture failed: "+expected);
+ return {positive:true,negative:3};
+}
+
 const root=fileURLToPath(new URL("../docs/",import.meta.url));
 const baseline=JSON.parse(readFileSync(new URL("./baseline.json",import.meta.url),"utf8"));
 function walk(dir,prefix=""){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name),prefix+e.name+"/"):e.isFile()?[prefix+e.name]:[]);}
 const files=new Set(walk(root));
-const paths=["index.html","start/index.html","404.html"];
+const required=JSON.parse(readFileSync(new URL("./dependencies.json",import.meta.url),"utf8")).requiredPages;
+const paths=[...files].filter(p=>p.endsWith(".html")).sort();
+const styles=Object.fromEntries([...files].filter(p=>p.endsWith(".css")).map(p=>[p,readFileSync(resolve(root,p),"utf8")]));
 const pages=Object.fromEntries(paths.map(p=>[p,readFileSync(resolve(root,p),"utf8")]));
 const bytes=readFileSync(resolve(root,"index.html"));
 const blob=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
-const report=audit(pages,files,baseline,s=>{if(/application\/ld\+json/.test(s.attrs))JSON.parse(s.body);else if(!/\bsrc\s*=/.test(s.attrs))new Script(s.body);});
+const report=expandedAudit(pages,styles,files,baseline,required,s=>{if(/application\/ld\+json/.test(s.attrs))JSON.parse(s.body);else if(!/\bsrc\s*=/.test(s.attrs))new Script(s.body);});
 if(blob!==baseline.homepageBlob)report.errors.push("Homepage changed: expected "+baseline.homepageBlob+"; actual "+blob+". Review the change and explicitly update the baseline only if authorized.");
 const actual=scan(pages["index.html"]);
 for(const field of ["studioMarkupUrls","studioLiteralCandidates","externalStyles","scriptSources","localRefs"]){if(JSON.stringify(actual[field])!==JSON.stringify(baseline.inventory[field]))report.errors.push("Inventory drift: "+field);}
-console.log(JSON.stringify({homepageBlob:blob,...report},null,2));
+const fixtures=fixtureAudit(expandedAudit,s=>new Script(s.body));
+console.log(JSON.stringify({homepageBlob:blob,fixtures,...report},null,2));
 if(report.errors.length)process.exitCode=1;
