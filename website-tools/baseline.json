@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "domain": "sgld.online",
-  "sourceCommit": "27e34b628debe589530876d8d33435d077c23eeb",
-  "homepageBlob": "8bb31aae20ce3eb777643ba81daae597ecb671a1",
+  "sourceCommit": "c15323a372cef67b1543a43f6651dd73f48dc4e0",
+  "homepageBlob": "3042b989a4b30f0203ee53471d6ad1d3da03a0a4",
   "sections": 15,
   "scripts": 8,
   "inventory": {
@@ -10,7 +10,6 @@
       "https://greenkappalabs.art/",
       "https://greenkappalabs.art/assets/brand/product-editorial.css?v=20261209-02",
       "https://greenkappalabs.art/assets/exhibits/editorial.css?v=1",
-      "https://greenkappalabs.art/assets/greenkappa-logo.png",
       "https://greenkappalabs.art/assets/motion/arrival/arrival.css?v=2",
       "https://greenkappalabs.art/card-games/",
       "https://greenkappalabs.art/card-games/agent-fault/",
@@ -154,7 +153,10 @@
       "script.js"
     ],
     "localRefs": [
-      "./website-shell.css?v=1"
+      "./website-shell.css?v=1",
+      "/favicon.svg",
+      "/studio-endorsement.css",
+      "/studio-mark.svg"
     ],
     "externalHosts": [
       "greenkappalabs.art",
