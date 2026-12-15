@@ -126,6 +126,7 @@ const report=expandedAudit(pages,styles,files,baseline,required,s=>{if(/applicat
 if(blob!==baseline.homepageBlob)report.errors.push("Homepage changed: expected "+baseline.homepageBlob+"; actual "+blob+". Review the change and explicitly update the baseline only if authorized.");
 const actual=scan(pages["index.html"]);
 for(const field of ["studioMarkupUrls","studioLiteralCandidates","externalStyles","scriptSources","localRefs"]){if(JSON.stringify(actual[field])!==JSON.stringify(baseline.inventory[field]))report.errors.push("Inventory drift: "+field);}
+for(const [p,h] of Object.entries(pages)){if(!h.includes('class="gkl-studio-home" href="https://greenkappalabs.art/"')||!h.includes('rel="icon" href="/favicon.svg"'))report.errors.push(p+": missing studio endorsement or product favicon");}
 const fixtures=fixtureAudit(expandedAudit,s=>new Script(s.body));
 console.log(JSON.stringify({homepageBlob:blob,fixtures,...report},null,2));
 if(report.errors.length)process.exitCode=1;
